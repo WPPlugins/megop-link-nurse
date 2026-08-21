@@ -1,0 +1,433 @@
+# translation
+msgid ""
+msgstr "Project-Id-Version: Megop Link Nurse\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: ar\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "(link and its text removed)"
+msgstr "(تمت إزالة الرابط ونصّه)"
+
+msgid "Action"
+msgstr "الإجراء"
+
+msgid "After"
+msgstr "بعد"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "All checked = scan everything."
+msgstr "تحديد الكل = فحص كل شيء."
+
+msgid "Anchor text"
+msgstr "نص الرابط"
+
+msgid "Apply fixes to %d selected item(s)? A backup is kept so you can undo."
+msgstr "هل تريد تطبيق الإصلاحات على %d عنصرًا محددًا؟ تُحفظ نسخة احتياطية بحيث يمكنك التراجع."
+
+msgid "Applying fixes…"
+msgstr "جارٍ تطبيق الإصلاحات…"
+
+msgid "Are you absolutely sure? This cannot be undone (a pre-restore snapshot will be saved automatically)."
+msgstr "هل أنت متأكد تمامًا؟ لا يمكن التراجع عن هذا الإجراء (ستُحفظ نسخة تلقائية قبل الاستعادة)."
+
+msgid "Auto-ignore bare homepage redirects (e.g. site.com → site.com/home)"
+msgstr "تجاهل تلقائي لإعادة توجيه النطاق المجرّد إلى الصفحة الرئيسية (مثل site.com → site.com/home)"
+
+msgid "Backup & Restore"
+msgstr "النسخ الاحتياطي والاستعادة"
+
+msgid "Backup contains unexpected paths; restore aborted."
+msgstr "تحتوي النسخة الاحتياطية على مسارات غير متوقعة؛ تم إيقاف الاستعادة."
+
+msgid "Backup created ✓"
+msgstr "تم إنشاء النسخة الاحتياطية ✓"
+
+msgid "Backup file"
+msgstr "ملف النسخة الاحتياطية"
+
+msgid "Backup file not found."
+msgstr "ملف النسخة الاحتياطية غير موجود."
+
+msgid "Backups are stored on your server at:"
+msgstr "تُخزّن النسخ الاحتياطية على خادمك في:"
+
+msgid "Bare homepage/root redirect — recorded for reference, not rewritten."
+msgstr "إعادة توجيه النطاق المجرّد إلى الصفحة الرئيسية — سُجّلت للمرجع فقط ولن تُعاد كتابتها."
+
+msgid "Before"
+msgstr "قبل"
+
+msgid "Blacklist"
+msgstr "القائمة السوداء"
+
+msgid "Blacklist domains — remove link AND its text (one per line)"
+msgstr "نطاقات القائمة السوداء — إزالة الرابط ونصّه معًا (نطاق واحد في كل سطر)"
+
+msgid "Broken"
+msgstr "مكسورة"
+
+msgid "Building XLSX…"
+msgstr "جارٍ إنشاء ملف XLSX…"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Check external links only (skip links to this same site)"
+msgstr "فحص الروابط الخارجية فقط (تخطي روابط هذا الموقع نفسه)"
+
+msgid "Comma or newline separated. Protects WooCommerce and login/gated links."
+msgstr "مفصولة بفاصلة أو بسطر جديد. يحمي روابط ووكومرس وروابط تسجيل الدخول."
+
+msgid "Completed"
+msgstr "اكتمل"
+
+msgid "Confirm & apply this one"
+msgstr "تأكيد وتطبيق هذا العنصر"
+
+msgid "Connection hiccup — retrying…"
+msgstr "خلل في الاتصال — جارٍ إعادة المحاولة…"
+
+msgid "Could not create XLSX file."
+msgstr "تعذّر إنشاء ملف XLSX."
+
+msgid "Could not create the backup file."
+msgstr "تعذّر إنشاء ملف النسخة الاحتياطية."
+
+msgid "Could not open the backup file."
+msgstr "تعذّر فتح ملف النسخة الاحتياطية."
+
+msgid "Create backup now"
+msgstr "إنشاء نسخة احتياطية الآن"
+
+msgid "Creating backup…"
+msgstr "جارٍ إنشاء النسخة الاحتياطية…"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Delay between batches (ms)"
+msgstr "التأخير بين الدفعات (مللي ثانية)"
+
+msgid "Delete broken images (404) and their Elementor placeholder widget from the page"
+msgstr "حذف الصور المكسورة (404) وودجت العنصر النائب الخاص بها في إلمنتور من الصفحة"
+
+msgid "Edit"
+msgstr "تحرير"
+
+msgid "Elementor content — preview the exact change before applying."
+msgstr "محتوى إلمنتور — عاين التغيير بدقة قبل التطبيق."
+
+msgid "Elementor/broken items are marked Manual — open Edit and remove the link by hand (auto-editing Elementor content is unsafe)."
+msgstr "العناصر المكسورة في إلمنتور تُعلّم كـ«يدوي» — افتح «تحرير» وأزل الرابط يدويًا."
+
+msgid "Exclude domains (one per line)"
+msgstr "استثناء نطاقات (نطاق واحد في كل سطر)"
+
+msgid "Export XLSX"
+msgstr "تصدير XLSX"
+
+msgid "External only"
+msgstr "الخارجية فقط"
+
+msgid "Field"
+msgstr "الحقل"
+
+msgid "Filter by URL or source…"
+msgstr "تصفية حسب الرابط أو المصدر…"
+
+msgid "Final URL"
+msgstr "الرابط النهائي"
+
+msgid "Fix This"
+msgstr "أصلِح هذا"
+
+msgid "Fix just this one link now (a backup is kept — you can Undo)."
+msgstr "أصلِح هذا الرابط فقط الآن (تُحفظ نسخة احتياطية — يمكنك التراجع)."
+
+msgid "Fix this one link now? A backup is kept so you can undo."
+msgstr "هل تريد إصلاح هذا الرابط الآن؟ تُحفظ نسخة احتياطية بحيث يمكنك التراجع."
+
+msgid "Fixed"
+msgstr "تم الإصلاح"
+
+msgid "Fixed %1$d · failed %2$d · manual skipped %3$d."
+msgstr "تم إصلاح %1$d · فشل %2$d · تم تخطي %3$d يدوي."
+
+msgid "HTTP timeout per link (s)"
+msgstr "مهلة HTTP لكل رابط (ثانية)"
+
+msgid "Idle"
+msgstr "خامل"
+
+msgid "Ignored"
+msgstr "متجاهَل"
+
+msgid "Insufficient permissions."
+msgstr "صلاحيات غير كافية."
+
+msgid "Issues"
+msgstr "المشكلات"
+
+msgid "Item not found."
+msgstr "العنصر غير موجود."
+
+msgid "Items per request"
+msgstr "عدد العناصر لكل طلب"
+
+msgid "Keeps AJAX calls short to avoid 500/timeout."
+msgstr "يُبقي طلبات AJAX قصيرة لتجنب أخطاء 500/المهلة."
+
+msgid "Link"
+msgstr "الرابط"
+
+msgid "Links to these domains are never scanned or reported."
+msgstr "روابط هذه النطاقات لا تُفحص ولا يُبلّغ عنها أبدًا."
+
+msgid "Loading preview…"
+msgstr "جارٍ تحميل المعاينة…"
+
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+msgid "Lower = gentler on the server."
+msgstr "قيمة أقل = ضغط أخف على الخادم."
+
+msgid "Manual"
+msgstr "يدوي"
+
+msgid "Megop Link Nurse"
+msgstr "Megop Link Nurse"
+
+msgid "Missing item id."
+msgstr "معرّف العنصر مفقود."
+
+msgid "Never touch links with these query keys (functional links: cart, wishlist, login…)"
+msgstr "عدم لمس الروابط التي تحتوي على مفاتيح الاستعلام هذه (روابط وظيفية: السلة، المفضلة، تسجيل الدخول…)"
+
+msgid "No"
+msgstr "لا"
+
+msgid "No backups yet. Click “Create backup now”."
+msgstr "لا توجد نسخ احتياطية بعد. انقر «إنشاء نسخة احتياطية الآن»."
+
+msgid "No change would be made (link may already be fixed)."
+msgstr "لن يحدث أي تغيير (ربما تم إصلاح الرابط بالفعل)."
+
+msgid "No issues found yet. Press Scan to begin."
+msgstr "لم يُعثر على مشكلات بعد. اضغط «فحص» للبدء."
+
+msgid "No items match this filter."
+msgstr "لا توجد عناصر مطابقة لهذه التصفية."
+
+msgid "No items selected."
+msgstr "لم يتم تحديد أي عنصر."
+
+msgid "Not allowed."
+msgstr "غير مسموح."
+
+msgid "Only report links that actually appear on the rendered front page (user-agent verification)"
+msgstr "الإبلاغ فقط عن الروابط التي تظهر فعلًا في الصفحة المعروضة للزائر (تحقق user-agent)"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Original URL"
+msgstr "الرابط الأصلي"
+
+msgid "Paused after repeated errors. Press Scan to resume."
+msgstr "توقف مؤقتًا بعد أخطاء متكررة. اضغط «فحص» للاستئناف."
+
+msgid "Post types"
+msgstr "أنواع المحتوى"
+
+msgid "Preview"
+msgstr "معاينة"
+
+msgid "Preview change"
+msgstr "معاينة التغيير"
+
+msgid "Re-verify 4xx with a browser user-agent (fewer false positives)"
+msgstr "إعادة التحقق من أخطاء 4xx بوكيل مستخدم للمتصفح (نتائج خاطئة أقل)"
+
+msgid "Redirect"
+msgstr "إعادة توجيه"
+
+msgid "Redirect target"
+msgstr "وجهة إعادة التوجيه"
+
+msgid "Redirects"
+msgstr "إعادات التوجيه"
+
+msgid "Removes the link but keeps its anchor text."
+msgstr "يزيل الرابط ويُبقي نصّه."
+
+msgid "Removes the whole link INCLUDING its anchor text."
+msgstr "يزيل الرابط بأكمله بما في ذلك نصّه."
+
+msgid "Repairs broken and redirected links across posts, pages and taxonomies — Elementor & WooCommerce aware."
+msgstr "يُصلح الروابط المكسورة والمُعاد توجيهها في المقالات والصفحات والتصنيفات — متوافق مع إلمنتور وووكومرس."
+
+msgid "Reset scan"
+msgstr "إعادة تعيين الفحص"
+
+msgid "Reset the scan? This clears the current scan progress and results so you can start fresh. It does NOT change your site content."
+msgstr "هل تريد إعادة تعيين الفحص؟ سيؤدي ذلك إلى مسح تقدّم الفحص الحالي ونتائجه لتبدأ من جديد. لن يغيّر ذلك محتوى موقعك."
+
+msgid "Resetting…"
+msgstr "جارٍ إعادة التعيين…"
+
+msgid "Restore"
+msgstr "استعادة"
+
+msgid "Restore all fixed items to their original content?"
+msgstr "هل تريد استعادة جميع العناصر المُصلَحة إلى محتواها الأصلي؟"
+
+msgid "Restore failed while extracting files."
+msgstr "فشلت الاستعادة أثناء استخراج الملفات."
+
+msgid "Restore this backup? It will overwrite the plugin files with this saved version."
+msgstr "هل تريد استعادة هذه النسخة الاحتياطية؟ ستُستبدل ملفات الإضافة بهذه النسخة المحفوظة."
+
+msgid "Restored %d item(s)."
+msgstr "تمت استعادة %d عنصرًا."
+
+msgid "Restored ✓ — reload the page to see the restored version."
+msgstr "تمت الاستعادة ✓ — أعد تحميل الصفحة لرؤية النسخة المستعادة."
+
+msgid "Restoring…"
+msgstr "جارٍ الاستعادة…"
+
+msgid "Revert just this one fix (restores the original link)."
+msgstr "التراجع عن هذا الإصلاح فقط (يستعيد الرابط الأصلي)."
+
+msgid "Revert this fix? The original link will be restored."
+msgstr "هل تريد التراجع عن هذا الإصلاح؟ سيُستعاد الرابط الأصلي."
+
+msgid "Rewrite 301/302 to final 200 destination"
+msgstr "إعادة كتابة 301/302 إلى الوجهة النهائية 200"
+
+msgid "Rewrites the link to its final destination."
+msgstr "يعيد كتابة الرابط إلى وجهته النهائية."
+
+msgid "Run Batch Fix"
+msgstr "تشغيل الإصلاح الجماعي"
+
+msgid "Run the built-in regression self-test"
+msgstr "تشغيل الاختبار الذاتي المدمج"
+
+msgid "Runs 16 built-in tests that check the plugin still extracts, rewrites and blanks links correctly — covering Elementor escaped URLs, Persian/Arabic filenames, embedded HTML, srcset, CSS url(), entity encoding, redirect-prefix safety and image-widget removal. It only reads test data in memory: your site content is never touched. Use it after any update to confirm nothing regressed; a result of 16/16 means all internal safety checks pass."
+msgstr "يُشغّل ١٦ اختبارًا داخليًا تتحقق من أن الإضافة لا تزال تستخرج الروابط وتعيد كتابتها وتفرّغها بشكل صحيح — وتشمل روابط إلمنتور المُهرّبة، وأسماء الملفات الفارسية/العربية، وHTML المُضمّن، وsrcset، وأمر url() في CSS، وترميز الكيانات، وأمان بادئة إعادة التوجيه، وإزالة ودجت الصورة. يقرأ بيانات الاختبار في الذاكرة فقط؛ ولا يُمس محتوى موقعك أبدًا. استخدمه بعد أي تحديث للتأكد من عدم حدوث أي تراجع؛ ونتيجة ١٦/١٦ تعني نجاح جميع فحوصات الأمان الداخلية."
+
+msgid "Save settings"
+msgstr "حفظ الإعدادات"
+
+msgid "Scan"
+msgstr "فحص"
+
+msgid "Scan settings"
+msgstr "إعدادات الفحص"
+
+msgid "Scanning…"
+msgstr "جارٍ الفحص…"
+
+msgid "Scope"
+msgstr "النطاق"
+
+msgid "Select All (auto-fixable)"
+msgstr "تحديد الكل (القابلة للإصلاح تلقائيًا)"
+
+msgid "Select at least one item first."
+msgstr "حدّد عنصرًا واحدًا على الأقل أولًا."
+
+msgid "Self-test"
+msgstr "اختبار ذاتي"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Skip filter/query navigation links (e.g. ?product_id=, ?filter_, ?orderby=)"
+msgstr "تخطي روابط التصفية/الاستعلام (مثل ?product_id=، ?filter_، ?orderby=)"
+
+msgid "Something went wrong."
+msgstr "حدث خطأ ما."
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Stop"
+msgstr "إيقاف"
+
+msgid "Stop the scan now?"
+msgstr "هل تريد إيقاف الفحص الآن؟"
+
+msgid "Stopped"
+msgstr "متوقف"
+
+msgid "Stopping…"
+msgstr "جارٍ الإيقاف…"
+
+msgid "Taxonomies"
+msgstr "التصنيفات"
+
+msgid "The URL is rewritten to its final destination inside the Elementor data."
+msgstr "يُعاد كتابة الرابط إلى وجهته النهائية داخل بيانات إلمنتور."
+
+msgid "The link is removed from the Elementor widget. The button/text itself is kept (Elementor layout is not altered)."
+msgstr "يُزال الرابط من ودجت إلمنتور مع الإبقاء على الزر/النص نفسه (لا يتغيّر تخطيط إلمنتور)."
+
+msgid "This link is on a blacklisted domain — applying removes the whole link and its anchor text."
+msgstr "هذا الرابط ضمن نطاق في القائمة السوداء — سيؤدي التطبيق إلى إزالة الرابط بأكمله مع نصّه."
+
+msgid "Time budget per request (s)"
+msgstr "سقف الوقت لكل طلب (ثانية)"
+
+msgid "Treat these codes as broken (unwrap anchor)"
+msgstr "اعتبار هذه الرموز مكسورة (فك الرابط)"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Undo"
+msgstr "تراجع"
+
+msgid "Undo fixes"
+msgstr "التراجع عن الإصلاحات"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "When a link points to one of these domains, the whole <a> tag and its anchor text are removed. Empty by default — add your own. Elementor links are shown with a preview and the text is kept."
+msgstr "عندما يشير رابط إلى أحد هذه النطاقات، يُزال وسم <a> بأكمله مع نصّه. القائمة فارغة افتراضيًا — أضف نطاقاتك بنفسك. تُعرض روابط إلمنتور مع معاينة ويُحتفظ بالنص."
+
+msgid "Yes"
+msgstr "نعم"
+
+msgid "ZipArchive PHP extension is not available."
+msgstr "إضافة ZipArchive في PHP غير متوفرة."
+
+msgid "ZipArchive is not available on this server."
+msgstr "ZipArchive غير متوفر على هذا الخادم."
+
+msgid "external"
+msgstr "خارجي"
+
+msgid "internal"
+msgstr "داخلي"
+
+msgid "item(s) fixed — hidden from list"
+msgstr "عنصر تم إصلاحه — أُخفي من القائمة"
+
+msgid "items"
+msgstr "عناصر"
+
+msgid "selected"
+msgstr "محدد"
+

@@ -1,0 +1,433 @@
+# translation
+msgid ""
+msgstr "Project-Id-Version: Megop Link Nurse\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fa_IR\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\n"
+
+msgid "(link and its text removed)"
+msgstr "(لینک و متن آن حذف شد)"
+
+msgid "Action"
+msgstr "عملیات"
+
+msgid "After"
+msgstr "بعد"
+
+msgid "All"
+msgstr "همه"
+
+msgid "All checked = scan everything."
+msgstr "همه انتخاب = اسکن همه‌چیز."
+
+msgid "Anchor text"
+msgstr "متن لینک"
+
+msgid "Apply fixes to %d selected item(s)? A backup is kept so you can undo."
+msgstr "اصلاح %d مورد انتخاب‌شده اعمال شود؟ پشتیبان نگه داشته می‌شود و قابل بازگردانی است."
+
+msgid "Applying fixes…"
+msgstr "در حال اعمال اصلاحات…"
+
+msgid "Are you absolutely sure? This cannot be undone (a pre-restore snapshot will be saved automatically)."
+msgstr "کاملاً مطمئن هستید؟ این عمل بازگشت‌پذیر نیست (نسخه‌ای خودکار پیش از بازگردانی ذخیره می‌شود)."
+
+msgid "Auto-ignore bare homepage redirects (e.g. site.com → site.com/home)"
+msgstr "نادیده‌گرفتن خودکار ریدایرکت دامنه‌ی خالی به صفحه‌ی اصلی (مثل site.com → site.com/home)"
+
+msgid "Backup & Restore"
+msgstr "پشتیبان‌گیری و بازگردانی"
+
+msgid "Backup contains unexpected paths; restore aborted."
+msgstr "فایل پشتیبان مسیرهای غیرمنتظره دارد؛ بازگردانی متوقف شد."
+
+msgid "Backup created ✓"
+msgstr "پشتیبان ساخته شد ✓"
+
+msgid "Backup file"
+msgstr "فایل پشتیبان"
+
+msgid "Backup file not found."
+msgstr "فایل پشتیبان پیدا نشد."
+
+msgid "Backups are stored on your server at:"
+msgstr "پشتیبان‌ها روی سرور شما در این مسیر ذخیره می‌شوند:"
+
+msgid "Bare homepage/root redirect — recorded for reference, not rewritten."
+msgstr "ریدایرکت دامنه‌ی خالی به صفحه‌ی اصلی — فقط برای اطلاع ثبت شد و بازنویسی نمی‌شود."
+
+msgid "Before"
+msgstr "قبل"
+
+msgid "Blacklist"
+msgstr "لیست سیاه"
+
+msgid "Blacklist domains — remove link AND its text (one per line)"
+msgstr "دامنه‌های لیست سیاه — حذف لینک و متن آن (هر خط یک دامنه)"
+
+msgid "Broken"
+msgstr "شکسته"
+
+msgid "Building XLSX…"
+msgstr "در حال ساخت فایل XLSX…"
+
+msgid "Cancel"
+msgstr "انصراف"
+
+msgid "Check external links only (skip links to this same site)"
+msgstr "فقط لینک‌های خارجی بررسی شوند (لینک‌های داخلی رد می‌شوند)"
+
+msgid "Comma or newline separated. Protects WooCommerce and login/gated links."
+msgstr "با کاما یا خط جدید جدا کنید. لینک‌های ووکامرس و ورود را در امان نگه می‌دارد."
+
+msgid "Completed"
+msgstr "تکمیل شد"
+
+msgid "Confirm & apply this one"
+msgstr "تأیید و اعمال همین مورد"
+
+msgid "Connection hiccup — retrying…"
+msgstr "اختلال اتصال — تلاش دوباره…"
+
+msgid "Could not create XLSX file."
+msgstr "ساخت فایل XLSX ممکن نشد."
+
+msgid "Could not create the backup file."
+msgstr "ساخت فایل پشتیبان ممکن نشد."
+
+msgid "Could not open the backup file."
+msgstr "باز کردن فایل پشتیبان ممکن نشد."
+
+msgid "Create backup now"
+msgstr "همین حالا پشتیبان بگیر"
+
+msgid "Creating backup…"
+msgstr "در حال ساخت پشتیبان…"
+
+msgid "Date"
+msgstr "تاریخ"
+
+msgid "Delay between batches (ms)"
+msgstr "فاصله بین دسته‌ها (میلی‌ثانیه)"
+
+msgid "Delete broken images (404) and their Elementor placeholder widget from the page"
+msgstr "حذف تصاویر شکسته (404) و ویجت جای‌نگه‌دار المنتورشان از صفحه"
+
+msgid "Edit"
+msgstr "ویرایش"
+
+msgid "Elementor content — preview the exact change before applying."
+msgstr "محتوای المنتور — پیش از اعمال، تغییر دقیق را پیش‌نمایش کنید."
+
+msgid "Elementor/broken items are marked Manual — open Edit and remove the link by hand (auto-editing Elementor content is unsafe)."
+msgstr "موارد شکسته‌ی المنتور «دستی» علامت می‌خورند — از «ویرایش» باز کنید و دستی حذف کنید."
+
+msgid "Exclude domains (one per line)"
+msgstr "دامنه‌های مستثنا (هر خط یک دامنه)"
+
+msgid "Export XLSX"
+msgstr "خروجی XLSX"
+
+msgid "External only"
+msgstr "فقط خارجی"
+
+msgid "Field"
+msgstr "فیلد"
+
+msgid "Filter by URL or source…"
+msgstr "فیلتر بر اساس آدرس یا منبع…"
+
+msgid "Final URL"
+msgstr "آدرس نهایی"
+
+msgid "Fix This"
+msgstr "برطرف کن"
+
+msgid "Fix just this one link now (a backup is kept — you can Undo)."
+msgstr "همین یک لینک را الان برطرف کن (پشتیبان نگه داشته می‌شود)."
+
+msgid "Fix this one link now? A backup is kept so you can undo."
+msgstr "این لینک الان برطرف شود؟ پشتیبان نگه داشته می‌شود."
+
+msgid "Fixed"
+msgstr "برطرف شد"
+
+msgid "Fixed %1$d · failed %2$d · manual skipped %3$d."
+msgstr "%1$d برطرف شد · %2$d ناموفق · %3$d دستی رد شد."
+
+msgid "HTTP timeout per link (s)"
+msgstr "مهلت HTTP هر لینک (ثانیه)"
+
+msgid "Idle"
+msgstr "آماده"
+
+msgid "Ignored"
+msgstr "نادیده"
+
+msgid "Insufficient permissions."
+msgstr "دسترسی کافی ندارید."
+
+msgid "Issues"
+msgstr "مشکلات"
+
+msgid "Item not found."
+msgstr "مورد پیدا نشد."
+
+msgid "Items per request"
+msgstr "تعداد آیتم در هر درخواست"
+
+msgid "Keeps AJAX calls short to avoid 500/timeout."
+msgstr "درخواست‌ها را کوتاه نگه می‌دارد تا خطای 500/timeout پیش نیاید."
+
+msgid "Link"
+msgstr "لینک"
+
+msgid "Links to these domains are never scanned or reported."
+msgstr "لینک‌های این دامنه‌ها هرگز بررسی یا گزارش نمی‌شوند."
+
+msgid "Loading preview…"
+msgstr "در حال بارگذاری پیش‌نمایش…"
+
+msgid "Loading…"
+msgstr "در حال بارگذاری…"
+
+msgid "Lower = gentler on the server."
+msgstr "عدد کمتر = فشار کمتر روی سرور."
+
+msgid "Manual"
+msgstr "دستی"
+
+msgid "Megop Link Nurse"
+msgstr "Megop Link Nurse"
+
+msgid "Missing item id."
+msgstr "شناسه‌ی مورد ارسال نشده است."
+
+msgid "Never touch links with these query keys (functional links: cart, wishlist, login…)"
+msgstr "به لینک‌های دارای این کلیدهای کوئری دست نزن (لینک‌های عملیاتی: سبد خرید، علاقه‌مندی، ورود…)"
+
+msgid "No"
+msgstr "خیر"
+
+msgid "No backups yet. Click “Create backup now”."
+msgstr "هنوز پشتیبانی وجود ندارد. روی «همین حالا پشتیبان بگیر» بزنید."
+
+msgid "No change would be made (link may already be fixed)."
+msgstr "تغییری اعمال نمی‌شود (احتمالاً قبلاً برطرف شده است)."
+
+msgid "No issues found yet. Press Scan to begin."
+msgstr "هنوز مشکلی پیدا نشده. برای شروع «اسکن» را بزنید."
+
+msgid "No items match this filter."
+msgstr "هیچ موردی با این فیلتر مطابقت ندارد."
+
+msgid "No items selected."
+msgstr "موردی انتخاب نشده است."
+
+msgid "Not allowed."
+msgstr "مجاز نیست."
+
+msgid "Only report links that actually appear on the rendered front page (user-agent verification)"
+msgstr "فقط لینک‌هایی گزارش شوند که واقعاً در صفحه‌ی رندرشده‌ی سایت دیده می‌شوند (راستی‌آزمایی user-agent)"
+
+msgid "Open"
+msgstr "باز کردن"
+
+msgid "Original URL"
+msgstr "آدرس اصلی"
+
+msgid "Paused after repeated errors. Press Scan to resume."
+msgstr "به دلیل خطاهای مکرر متوقف شد. برای ادامه «اسکن» را بزنید."
+
+msgid "Post types"
+msgstr "انواع نوشته"
+
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+msgid "Preview change"
+msgstr "پیش‌نمایش تغییر"
+
+msgid "Re-verify 4xx with a browser user-agent (fewer false positives)"
+msgstr "بررسی دوباره‌ی خطاهای 4xx با user-agent مرورگر (خطای کاذب کمتر)"
+
+msgid "Redirect"
+msgstr "ریدایرکت"
+
+msgid "Redirect target"
+msgstr "مقصد ریدایرکت"
+
+msgid "Redirects"
+msgstr "ریدایرکت‌ها"
+
+msgid "Removes the link but keeps its anchor text."
+msgstr "لینک را حذف می‌کند ولی متن آن را نگه می‌دارد."
+
+msgid "Removes the whole link INCLUDING its anchor text."
+msgstr "کل لینک را همراه با متن آن حذف می‌کند."
+
+msgid "Repairs broken and redirected links across posts, pages and taxonomies — Elementor & WooCommerce aware."
+msgstr "لینک‌های شکسته و ریدایرکت‌شده را در نوشته‌ها، برگه‌ها و طبقه‌بندی‌ها ترمیم می‌کند — سازگار با المنتور و ووکامرس."
+
+msgid "Reset scan"
+msgstr "ریست اسکن"
+
+msgid "Reset the scan? This clears the current scan progress and results so you can start fresh. It does NOT change your site content."
+msgstr "اسکن ریست شود؟ پیشرفت و نتایج فعلی پاک می‌شود تا از نو شروع کنید. محتوای سایت شما تغییری نمی‌کند."
+
+msgid "Resetting…"
+msgstr "در حال ریست…"
+
+msgid "Restore"
+msgstr "بازگردانی"
+
+msgid "Restore all fixed items to their original content?"
+msgstr "همه‌ی موارد برطرف‌شده به محتوای اصلی بازگردانده شوند؟"
+
+msgid "Restore failed while extracting files."
+msgstr "بازگردانی هنگام استخراج فایل‌ها ناموفق بود."
+
+msgid "Restore this backup? It will overwrite the plugin files with this saved version."
+msgstr "این پشتیبان بازگردانی شود؟ فایل‌های افزونه با این نسخه جایگزین می‌شوند."
+
+msgid "Restored %d item(s)."
+msgstr "%d مورد بازگردانده شد."
+
+msgid "Restored ✓ — reload the page to see the restored version."
+msgstr "بازگردانی شد ✓ — برای دیدن نسخه‌ی بازگردانده، صفحه را تازه کنید."
+
+msgid "Restoring…"
+msgstr "در حال بازگردانی…"
+
+msgid "Revert just this one fix (restores the original link)."
+msgstr "فقط همین اصلاح برگردانده شود (لینک اصلی بازمی‌گردد)."
+
+msgid "Revert this fix? The original link will be restored."
+msgstr "این اصلاح برگردانده شود؟ لینک اصلی بازگردانده می‌شود."
+
+msgid "Rewrite 301/302 to final 200 destination"
+msgstr "بازنویسی 301/302 به مقصد نهایی 200"
+
+msgid "Rewrites the link to its final destination."
+msgstr "لینک را به مقصد نهایی‌اش بازنویسی می‌کند."
+
+msgid "Run Batch Fix"
+msgstr "اجرای اصلاح گروهی"
+
+msgid "Run the built-in regression self-test"
+msgstr "اجرای خودآزمای رگرسیون داخلی"
+
+msgid "Runs 16 built-in tests that check the plugin still extracts, rewrites and blanks links correctly — covering Elementor escaped URLs, Persian/Arabic filenames, embedded HTML, srcset, CSS url(), entity encoding, redirect-prefix safety and image-widget removal. It only reads test data in memory: your site content is never touched. Use it after any update to confirm nothing regressed; a result of 16/16 means all internal safety checks pass."
+msgstr "۱۶ تست داخلی را اجرا می‌کند که بررسی می‌کنند افزونه هنوز لینک‌ها را درست استخراج، بازنویسی و خالی می‌کند — شامل آدرس‌های escape‌شده‌ی المنتور، نام فایل‌های فارسی/عربی، HTML جاسازی‌شده، srcset، دستور url() در CSS، کدگذاری entity، ایمنی پیشوند ریدایرکت و حذف ویجت تصویر. فقط داده‌ی آزمایشی را در حافظه می‌خواند؛ محتوای سایت شما هرگز دست‌نمی‌خورد. بعد از هر به‌روزرسانی آن را اجرا کنید تا مطمئن شوید چیزی خراب نشده؛ نتیجه‌ی ۱۶/۱۶ یعنی همه‌ی بررسی‌های ایمنی داخلی موفق بوده‌اند."
+
+msgid "Save settings"
+msgstr "ذخیره‌ی تنظیمات"
+
+msgid "Scan"
+msgstr "اسکن"
+
+msgid "Scan settings"
+msgstr "تنظیمات اسکن"
+
+msgid "Scanning…"
+msgstr "در حال اسکن…"
+
+msgid "Scope"
+msgstr "محدوده"
+
+msgid "Select All (auto-fixable)"
+msgstr "انتخاب همه (قابل اصلاح خودکار)"
+
+msgid "Select at least one item first."
+msgstr "ابتدا حداقل یک مورد را انتخاب کنید."
+
+msgid "Self-test"
+msgstr "خودآزما"
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "Settings saved."
+msgstr "تنظیمات ذخیره شد."
+
+msgid "Size"
+msgstr "حجم"
+
+msgid "Skip filter/query navigation links (e.g. ?product_id=, ?filter_, ?orderby=)"
+msgstr "رد شدن از لینک‌های فیلتر/کوئری (مثل ?product_id=، ?filter_، ?orderby=)"
+
+msgid "Something went wrong."
+msgstr "مشکلی پیش آمد."
+
+msgid "Source"
+msgstr "منبع"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Stop"
+msgstr "توقف"
+
+msgid "Stop the scan now?"
+msgstr "اسکن همین حالا متوقف شود؟"
+
+msgid "Stopped"
+msgstr "متوقف شد"
+
+msgid "Stopping…"
+msgstr "در حال توقف…"
+
+msgid "Taxonomies"
+msgstr "طبقه‌بندی‌ها"
+
+msgid "The URL is rewritten to its final destination inside the Elementor data."
+msgstr "آدرس داخل داده‌ی المنتور به مقصد نهایی‌اش بازنویسی می‌شود."
+
+msgid "The link is removed from the Elementor widget. The button/text itself is kept (Elementor layout is not altered)."
+msgstr "لینک از ویجت المنتور حذف می‌شود. خود دکمه/متن حفظ می‌شود (چیدمان المنتور تغییری نمی‌کند)."
+
+msgid "This link is on a blacklisted domain — applying removes the whole link and its anchor text."
+msgstr "این لینک روی دامنه‌ی لیست سیاه است — با اعمال، کل لینک و متن آن حذف می‌شود."
+
+msgid "Time budget per request (s)"
+msgstr "سقف زمان هر درخواست (ثانیه)"
+
+msgid "Treat these codes as broken (unwrap anchor)"
+msgstr "این کدها شکسته تلقی شوند (بازکردن لینک)"
+
+msgid "Type"
+msgstr "نوع"
+
+msgid "Undo"
+msgstr "بازگردانی"
+
+msgid "Undo fixes"
+msgstr "بازگردانی اصلاحات"
+
+msgid "View"
+msgstr "نمایش"
+
+msgid "When a link points to one of these domains, the whole <a> tag and its anchor text are removed. Empty by default — add your own. Elementor links are shown with a preview and the text is kept."
+msgstr "وقتی لینکی به یکی از این دامنه‌ها اشاره کند، کل تگ <a> و متن آن حذف می‌شود. پیش‌فرض خالی است — خودتان اضافه کنید. لینک‌های المنتور با پیش‌نمایش نشان داده می‌شوند و متن حفظ می‌شود."
+
+msgid "Yes"
+msgstr "بله"
+
+msgid "ZipArchive PHP extension is not available."
+msgstr "افزونه‌ی PHP به نام ZipArchive در دسترس نیست."
+
+msgid "ZipArchive is not available on this server."
+msgstr "ZipArchive روی این سرور در دسترس نیست."
+
+msgid "external"
+msgstr "خارجی"
+
+msgid "internal"
+msgstr "داخلی"
+
+msgid "item(s) fixed — hidden from list"
+msgstr "مورد برطرف‌شده — از فهرست پنهان شد"
+
+msgid "items"
+msgstr "آیتم"
+
+msgid "selected"
+msgstr "انتخاب‌شده"
+
