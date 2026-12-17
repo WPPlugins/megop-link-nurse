@@ -2,9 +2,9 @@
 Contributors: hamuo1372, mohammadghasemi
 Tags: broken links, redirects, elementor, woocommerce, seo
 Requires at least: 5.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 5.2.0
+Stable tag: 5.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,8 @@ Megop Link Nurse scans your posts, pages, products, taxonomies and Elementor tem
 * **Broken links (404/410):** the anchor is unwrapped - the link is removed but its text is kept. Broken images can optionally be removed together with their Elementor placeholder widget.
 * **Redirected links (301/302):** rewritten directly to their final 200 destination, so visitors and search engines skip the redirect hop.
 * **Blacklisted domains:** the whole link including its anchor text is removed, with a preview before applying.
+* **Relative links too:** links written as `/path/` (the form the WordPress link dialog produces) are resolved against the page they sit on and checked like every other link. Repairs keep the form the author wrote.
+* **Sitemap URLs:** one button clears the cached sitemap of Rank Math, Yoast, SEOPress, All in One SEO or WordPress core, reads it back so it is rebuilt, then checks every address it lists - URLs handed to search engines but linked from nowhere are found too.
 
 = Elementor & WooCommerce aware =
 
@@ -30,7 +32,7 @@ With user-agent verification enabled (default), an issue is only reported when t
 
 * Every fix keeps a backup; undo everything or one item at a time.
 * Chunked batch fixing that survives slow servers.
-* A built-in self-test runs 16 regression checks - in memory only, never touching your content.
+* A built-in self-test runs 24 regression checks - in memory only, never touching your content.
 * Clean uninstall: all options, transients and report files are removed.
 
 = Reports & languages =
@@ -46,6 +48,10 @@ Export results to XLSX (source, anchor text, link, redirect target, status). The
 
 == Frequently Asked Questions ==
 
+= Why does a redirected link show as Manual? =
+
+Reporting a redirect and rewriting it are separate. Link Nurse always reports a redirected link. Whether it rewrites it for you is decided by the "Rewrite 301/302 to final 200 destination" setting; while that is off the row is listed as Manual with its destination shown.
+
 = Does it change my content automatically? =
 
 No. Scanning is read-only. Content changes only when you explicitly press Fix or Run Batch Fix, and every change is backed up and undoable.
@@ -60,13 +66,24 @@ No. Internal media files are verified on the filesystem with zero HTTP requests,
 
 = What is the Self-test button? =
 
-It runs 16 built-in regression checks on the plugin's own logic using in-memory test data. Your site content is never touched. 16/16 means all internal safety checks pass.
+It runs 24 built-in regression checks on the plugin's own logic using in-memory test data. Your site content is never touched. 24/24 means all internal safety checks pass.
 
 = Is the interface translated? =
 
-English (default), Persian and Arabic are bundled. Switch instantly from the header - no site language change needed.
+English, Persian and Arabic are bundled. Switch instantly from the header - no site language change needed. The choice is saved per user, so each administrator sees the screen in their own language.
 
 == Changelog ==
+
+= 5.3.0 =
+* Fixed: relative links (`/path/`) were dropped by the extractor and never checked. They are now resolved against their page, checked, and repaired in the form the author wrote.
+* Fixed: redirect detection was gated behind the "rewrite" setting, so with it off every redirected link was reported as healthy. Detection always runs now; the setting only decides whether the link is rewritten. A redirect that lands on a 4xx/5xx is reported as Broken, and an unverified target is listed as Manual instead of being rewritten blind.
+* Fixed: the XLSX export pointed the browser at a different folder from the one the file was written to.
+* Fixed: content saved by a fix or an undo was not slashed, so backslashes in post content could be lost.
+* New: Refresh sitemap - clears the sitemap cache, reads it back and checks every URL it lists.
+* New: undo payloads are stored in post/term meta instead of one ever-growing option.
+* Changed: activation no longer clears existing results or the undo index.
+* Changed: the interface language is stored per user instead of site-wide.
+* Self-test extended from 16 to 24 checks.
 
 = 5.2.0 =
 * Tested with WordPress 7.1.
@@ -115,6 +132,9 @@ English (default), Persian and Arabic are bundled. Switch instantly from the hea
 * Initial public version: scanning, batch fixing, stop, XLSX export.
 
 == Upgrade Notice ==
+
+= 5.3.0 =
+Relative links and redirected links are now actually detected - on real sites this surfaced a quarter of all links that earlier versions never checked. Existing results and undo backups are kept.
 
 = 5.2.0 =
 Compatibility release for WordPress 7.1. Scanning and fixing behaviour is unchanged.

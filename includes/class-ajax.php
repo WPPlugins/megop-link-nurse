@@ -33,6 +33,7 @@ class MEGOLINU_Ajax {
 		add_action( 'wp_ajax_megolinu_set_lang', array( $this, 'set_lang' ) );
 		add_action( 'wp_ajax_megolinu_export', array( $this, 'export' ) );
 		add_action( 'wp_ajax_megolinu_save_settings', array( $this, 'save_settings' ) );
+		add_action( 'wp_ajax_megolinu_sitemap', array( $this, 'sitemap' ) );
 	}
 
 	protected function guard() {
@@ -147,12 +148,16 @@ class MEGOLINU_Ajax {
 		);
 	}
 
+	/**
+	 * Language switch from the header (EN / فا / عربی).
+	 *
+	 * Stored per person in user meta, not in a site-wide option: whoever
+	 * switched last used to switch it for every administrator on the site.
+	 */
 	public function set_lang() {
 		$this->guard();
 		$lang = ( isset( $_POST['lang'] ) && in_array( $_POST['lang'], array( 'en', 'fa', 'ar' ), true ) ) ? sanitize_key( $_POST['lang'] ) : 'en'; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in guard().
-		$s = get_option( 'megolinu_settings', array() );
-		$s['ui_lang'] = $lang;
-		update_option( 'megolinu_settings', $s );
+		MEGOLINU_Lang::set( $lang );
 		wp_send_json_success( array( 'lang' => $lang ) );
 	}
 
@@ -197,7 +202,39 @@ class MEGOLINU_Ajax {
 			wp_send_json_error( array( 'message' => $path->get_error_message() ) );
 		}
 		$upload = wp_upload_dir();
-		wp_send_json_success( array( 'url' => trailingslashit( $upload['baseurl'] ) . 'megop-link-nurse/' . basename( $path ) ) );
+		if ( ! file_exists( $path ) ) {
+			wp_send_json_error( array( 'message' => __( 'The report file could not be written.', 'megop-link-nurse' ) ) );
+		}
+		wp_send_json_success(
+			array(
+				'url'  => trailingslashit( $upload['baseurl'] ) . MEGOLINU_Scanner::EXPORT_DIR . '/' . basename( $path ),
+				'rows' => count( MEGOLINU_Scanner::get_results() ),
+			)
+		);
+	}
+
+	/**
+	 * Clear the sitemap cache, then follow what the rebuilt sitemap lists.
+	 *
+	 * Two operations behind one endpoint because they are two halves of one
+	 * press: `start` purges and queues, `step` drains. The browser polls the
+	 * second until it reports done, exactly as it polls a scan.
+	 */
+	public function sitemap() {
+		$this->guard();
+
+		$settings = MEGOLINU_Settings::get();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce and capability checked by guard() above, before any request value is read.
+		$op = isset( $_POST['op'] ) ? sanitize_key( wp_unslash( $_POST['op'] ) ) : 'start';
+
+		$sitemap = ( 'step' === $op )
+			? MEGOLINU_Sitemap::step( $settings )
+			: MEGOLINU_Sitemap::start( $settings );
+
+		$out            = $this->payload( MEGOLINU_Scanner::get_state() );
+		$out['sitemap'] = $sitemap;
+
+		wp_send_json_success( $out );
 	}
 
 	public function save_settings() {

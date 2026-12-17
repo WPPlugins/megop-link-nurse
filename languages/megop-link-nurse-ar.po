@@ -1,433 +1,759 @@
-# translation
+#
 msgid ""
-msgstr "Project-Id-Version: Megop Link Nurse\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: ar\nPlural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
-
-msgid "(link and its text removed)"
-msgstr "(تمت إزالة الرابط ونصّه)"
-
-msgid "Action"
-msgstr "الإجراء"
-
-msgid "After"
-msgstr "بعد"
-
-msgid "All"
-msgstr "الكل"
-
-msgid "All checked = scan everything."
-msgstr "تحديد الكل = فحص كل شيء."
-
-msgid "Anchor text"
-msgstr "نص الرابط"
-
-msgid "Apply fixes to %d selected item(s)? A backup is kept so you can undo."
-msgstr "هل تريد تطبيق الإصلاحات على %d عنصرًا محددًا؟ تُحفظ نسخة احتياطية بحيث يمكنك التراجع."
-
-msgid "Applying fixes…"
-msgstr "جارٍ تطبيق الإصلاحات…"
-
-msgid "Are you absolutely sure? This cannot be undone (a pre-restore snapshot will be saved automatically)."
-msgstr "هل أنت متأكد تمامًا؟ لا يمكن التراجع عن هذا الإجراء (ستُحفظ نسخة تلقائية قبل الاستعادة)."
-
-msgid "Auto-ignore bare homepage redirects (e.g. site.com → site.com/home)"
-msgstr "تجاهل تلقائي لإعادة توجيه النطاق المجرّد إلى الصفحة الرئيسية (مثل site.com → site.com/home)"
-
-msgid "Backup & Restore"
-msgstr "النسخ الاحتياطي والاستعادة"
-
-msgid "Backup contains unexpected paths; restore aborted."
-msgstr "تحتوي النسخة الاحتياطية على مسارات غير متوقعة؛ تم إيقاف الاستعادة."
-
-msgid "Backup created ✓"
-msgstr "تم إنشاء النسخة الاحتياطية ✓"
-
-msgid "Backup file"
-msgstr "ملف النسخة الاحتياطية"
-
-msgid "Backup file not found."
-msgstr "ملف النسخة الاحتياطية غير موجود."
-
-msgid "Backups are stored on your server at:"
-msgstr "تُخزّن النسخ الاحتياطية على خادمك في:"
-
-msgid "Bare homepage/root redirect — recorded for reference, not rewritten."
-msgstr "إعادة توجيه النطاق المجرّد إلى الصفحة الرئيسية — سُجّلت للمرجع فقط ولن تُعاد كتابتها."
-
-msgid "Before"
-msgstr "قبل"
-
-msgid "Blacklist"
-msgstr "القائمة السوداء"
-
-msgid "Blacklist domains — remove link AND its text (one per line)"
-msgstr "نطاقات القائمة السوداء — إزالة الرابط ونصّه معًا (نطاق واحد في كل سطر)"
-
-msgid "Broken"
-msgstr "مكسورة"
-
-msgid "Building XLSX…"
-msgstr "جارٍ إنشاء ملف XLSX…"
-
-msgid "Cancel"
-msgstr "إلغاء"
-
-msgid "Check external links only (skip links to this same site)"
-msgstr "فحص الروابط الخارجية فقط (تخطي روابط هذا الموقع نفسه)"
-
-msgid "Comma or newline separated. Protects WooCommerce and login/gated links."
-msgstr "مفصولة بفاصلة أو بسطر جديد. يحمي روابط ووكومرس وروابط تسجيل الدخول."
-
-msgid "Completed"
-msgstr "اكتمل"
-
-msgid "Confirm & apply this one"
-msgstr "تأكيد وتطبيق هذا العنصر"
-
-msgid "Connection hiccup — retrying…"
-msgstr "خلل في الاتصال — جارٍ إعادة المحاولة…"
-
-msgid "Could not create XLSX file."
-msgstr "تعذّر إنشاء ملف XLSX."
-
-msgid "Could not create the backup file."
-msgstr "تعذّر إنشاء ملف النسخة الاحتياطية."
-
-msgid "Could not open the backup file."
-msgstr "تعذّر فتح ملف النسخة الاحتياطية."
-
-msgid "Create backup now"
-msgstr "إنشاء نسخة احتياطية الآن"
-
-msgid "Creating backup…"
-msgstr "جارٍ إنشاء النسخة الاحتياطية…"
-
-msgid "Date"
-msgstr "التاريخ"
-
-msgid "Delay between batches (ms)"
-msgstr "التأخير بين الدفعات (مللي ثانية)"
-
-msgid "Delete broken images (404) and their Elementor placeholder widget from the page"
-msgstr "حذف الصور المكسورة (404) وودجت العنصر النائب الخاص بها في إلمنتور من الصفحة"
-
-msgid "Edit"
-msgstr "تحرير"
-
-msgid "Elementor content — preview the exact change before applying."
-msgstr "محتوى إلمنتور — عاين التغيير بدقة قبل التطبيق."
-
-msgid "Elementor/broken items are marked Manual — open Edit and remove the link by hand (auto-editing Elementor content is unsafe)."
-msgstr "العناصر المكسورة في إلمنتور تُعلّم كـ«يدوي» — افتح «تحرير» وأزل الرابط يدويًا."
-
-msgid "Exclude domains (one per line)"
-msgstr "استثناء نطاقات (نطاق واحد في كل سطر)"
-
-msgid "Export XLSX"
-msgstr "تصدير XLSX"
-
-msgid "External only"
-msgstr "الخارجية فقط"
-
-msgid "Field"
-msgstr "الحقل"
-
-msgid "Filter by URL or source…"
-msgstr "تصفية حسب الرابط أو المصدر…"
-
-msgid "Final URL"
-msgstr "الرابط النهائي"
-
-msgid "Fix This"
-msgstr "أصلِح هذا"
-
-msgid "Fix just this one link now (a backup is kept — you can Undo)."
-msgstr "أصلِح هذا الرابط فقط الآن (تُحفظ نسخة احتياطية — يمكنك التراجع)."
-
-msgid "Fix this one link now? A backup is kept so you can undo."
-msgstr "هل تريد إصلاح هذا الرابط الآن؟ تُحفظ نسخة احتياطية بحيث يمكنك التراجع."
-
-msgid "Fixed"
-msgstr "تم الإصلاح"
-
-msgid "Fixed %1$d · failed %2$d · manual skipped %3$d."
-msgstr "تم إصلاح %1$d · فشل %2$d · تم تخطي %3$d يدوي."
-
-msgid "HTTP timeout per link (s)"
-msgstr "مهلة HTTP لكل رابط (ثانية)"
-
-msgid "Idle"
-msgstr "خامل"
-
-msgid "Ignored"
-msgstr "متجاهَل"
-
-msgid "Insufficient permissions."
-msgstr "صلاحيات غير كافية."
-
-msgid "Issues"
-msgstr "المشكلات"
-
-msgid "Item not found."
-msgstr "العنصر غير موجود."
-
-msgid "Items per request"
-msgstr "عدد العناصر لكل طلب"
-
-msgid "Keeps AJAX calls short to avoid 500/timeout."
-msgstr "يُبقي طلبات AJAX قصيرة لتجنب أخطاء 500/المهلة."
-
-msgid "Link"
-msgstr "الرابط"
-
-msgid "Links to these domains are never scanned or reported."
-msgstr "روابط هذه النطاقات لا تُفحص ولا يُبلّغ عنها أبدًا."
-
-msgid "Loading preview…"
-msgstr "جارٍ تحميل المعاينة…"
-
-msgid "Loading…"
-msgstr "جارٍ التحميل…"
-
-msgid "Lower = gentler on the server."
-msgstr "قيمة أقل = ضغط أخف على الخادم."
-
-msgid "Manual"
-msgstr "يدوي"
-
+msgstr ""
+"Project-Id-Version: megop-link-nurse\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Domain: megop-link-nurse\n"
+
+#. Plugin Name of the plugin
+#: megop-link-nurse.php includes/class-admin.php:49
+#: includes/class-admin.php:210
 msgid "Megop Link Nurse"
 msgstr "Megop Link Nurse"
 
-msgid "Missing item id."
-msgstr "معرّف العنصر مفقود."
+#. Plugin URI of the plugin
+#: megop-link-nurse.php
+msgid "https://wordpress.org/plugins/megop-link-nurse/"
+msgstr ""
 
-msgid "Never touch links with these query keys (functional links: cart, wishlist, login…)"
-msgstr "عدم لمس الروابط التي تحتوي على مفاتيح الاستعلام هذه (روابط وظيفية: السلة، المفضلة، تسجيل الدخول…)"
+#. Description of the plugin
+#: megop-link-nurse.php
+msgid ""
+"Scans posts, pages, products, taxonomies and Elementor templates for broken "
+"(404/410) and redirected (301/302) links, including relative links and "
+"sitemap URLs. Unwraps dead anchors (keeping their text), rewrites redirects "
+"to their final destination, keeps a backup of every fix with one-click undo,"
+" and exports XLSX reports."
+msgstr ""
+"يفحص المقالات والصفحات والمنتجات والتصنيفات وقوالب Elementor بحثًا عن "
+"الروابط المعطلة (404/410) والمعاد توجيهها (301/302)، بما فيها الروابط "
+"النسبية وعناوين خريطة الموقع. يزيل الرابط الميت مع الإبقاء على نصه، ويعيد "
+"كتابة التحويلات إلى وجهتها النهائية، ويحتفظ بنسخة احتياطية لكل إصلاح مع "
+"تراجع بنقرة واحدة، ويصدّر تقارير XLSX."
 
-msgid "No"
-msgstr "لا"
+#. Author of the plugin
+#: megop-link-nurse.php
+msgid "Mohammad Ghasemi"
+msgstr "محمد قاسمي"
 
-msgid "No backups yet. Click “Create backup now”."
-msgstr "لا توجد نسخ احتياطية بعد. انقر «إنشاء نسخة احتياطية الآن»."
+#. Author URI of the plugin
+#: megop-link-nurse.php
+msgid "https://megop.org"
+msgstr ""
 
-msgid "No change would be made (link may already be fixed)."
-msgstr "لن يحدث أي تغيير (ربما تم إصلاح الرابط بالفعل)."
-
-msgid "No issues found yet. Press Scan to begin."
-msgstr "لم يُعثر على مشكلات بعد. اضغط «فحص» للبدء."
-
-msgid "No items match this filter."
-msgstr "لا توجد عناصر مطابقة لهذه التصفية."
-
-msgid "No items selected."
-msgstr "لم يتم تحديد أي عنصر."
-
-msgid "Not allowed."
-msgstr "غير مسموح."
-
-msgid "Only report links that actually appear on the rendered front page (user-agent verification)"
-msgstr "الإبلاغ فقط عن الروابط التي تظهر فعلًا في الصفحة المعروضة للزائر (تحقق user-agent)"
-
+#: includes/class-admin.php:42
 msgid "Open"
 msgstr "فتح"
 
-msgid "Original URL"
-msgstr "الرابط الأصلي"
+#: includes/class-admin.php:50
+msgid "Link Nurse"
+msgstr "Link Nurse"
 
-msgid "Paused after repeated errors. Press Scan to resume."
-msgstr "توقف مؤقتًا بعد أخطاء متكررة. اضغط «فحص» للاستئناف."
+#: includes/class-admin.php:109 includes/class-admin.php:231
+msgid "Idle"
+msgstr "خامل"
 
-msgid "Post types"
-msgstr "أنواع المحتوى"
-
-msgid "Preview"
-msgstr "معاينة"
-
-msgid "Preview change"
-msgstr "معاينة التغيير"
-
-msgid "Re-verify 4xx with a browser user-agent (fewer false positives)"
-msgstr "إعادة التحقق من أخطاء 4xx بوكيل مستخدم للمتصفح (نتائج خاطئة أقل)"
-
-msgid "Redirect"
-msgstr "إعادة توجيه"
-
-msgid "Redirect target"
-msgstr "وجهة إعادة التوجيه"
-
-msgid "Redirects"
-msgstr "إعادات التوجيه"
-
-msgid "Removes the link but keeps its anchor text."
-msgstr "يزيل الرابط ويُبقي نصّه."
-
-msgid "Removes the whole link INCLUDING its anchor text."
-msgstr "يزيل الرابط بأكمله بما في ذلك نصّه."
-
-msgid "Repairs broken and redirected links across posts, pages and taxonomies — Elementor & WooCommerce aware."
-msgstr "يُصلح الروابط المكسورة والمُعاد توجيهها في المقالات والصفحات والتصنيفات — متوافق مع إلمنتور وووكومرس."
-
-msgid "Reset scan"
-msgstr "إعادة تعيين الفحص"
-
-msgid "Reset the scan? This clears the current scan progress and results so you can start fresh. It does NOT change your site content."
-msgstr "هل تريد إعادة تعيين الفحص؟ سيؤدي ذلك إلى مسح تقدّم الفحص الحالي ونتائجه لتبدأ من جديد. لن يغيّر ذلك محتوى موقعك."
-
-msgid "Resetting…"
-msgstr "جارٍ إعادة التعيين…"
-
-msgid "Restore"
-msgstr "استعادة"
-
-msgid "Restore all fixed items to their original content?"
-msgstr "هل تريد استعادة جميع العناصر المُصلَحة إلى محتواها الأصلي؟"
-
-msgid "Restore failed while extracting files."
-msgstr "فشلت الاستعادة أثناء استخراج الملفات."
-
-msgid "Restore this backup? It will overwrite the plugin files with this saved version."
-msgstr "هل تريد استعادة هذه النسخة الاحتياطية؟ ستُستبدل ملفات الإضافة بهذه النسخة المحفوظة."
-
-msgid "Restored %d item(s)."
-msgstr "تمت استعادة %d عنصرًا."
-
-msgid "Restored ✓ — reload the page to see the restored version."
-msgstr "تمت الاستعادة ✓ — أعد تحميل الصفحة لرؤية النسخة المستعادة."
-
-msgid "Restoring…"
-msgstr "جارٍ الاستعادة…"
-
-msgid "Revert just this one fix (restores the original link)."
-msgstr "التراجع عن هذا الإصلاح فقط (يستعيد الرابط الأصلي)."
-
-msgid "Revert this fix? The original link will be restored."
-msgstr "هل تريد التراجع عن هذا الإصلاح؟ سيُستعاد الرابط الأصلي."
-
-msgid "Rewrite 301/302 to final 200 destination"
-msgstr "إعادة كتابة 301/302 إلى الوجهة النهائية 200"
-
-msgid "Rewrites the link to its final destination."
-msgstr "يعيد كتابة الرابط إلى وجهته النهائية."
-
-msgid "Run Batch Fix"
-msgstr "تشغيل الإصلاح الجماعي"
-
-msgid "Run the built-in regression self-test"
-msgstr "تشغيل الاختبار الذاتي المدمج"
-
-msgid "Runs 16 built-in tests that check the plugin still extracts, rewrites and blanks links correctly — covering Elementor escaped URLs, Persian/Arabic filenames, embedded HTML, srcset, CSS url(), entity encoding, redirect-prefix safety and image-widget removal. It only reads test data in memory: your site content is never touched. Use it after any update to confirm nothing regressed; a result of 16/16 means all internal safety checks pass."
-msgstr "يُشغّل ١٦ اختبارًا داخليًا تتحقق من أن الإضافة لا تزال تستخرج الروابط وتعيد كتابتها وتفرّغها بشكل صحيح — وتشمل روابط إلمنتور المُهرّبة، وأسماء الملفات الفارسية/العربية، وHTML المُضمّن، وsrcset، وأمر url() في CSS، وترميز الكيانات، وأمان بادئة إعادة التوجيه، وإزالة ودجت الصورة. يقرأ بيانات الاختبار في الذاكرة فقط؛ ولا يُمس محتوى موقعك أبدًا. استخدمه بعد أي تحديث للتأكد من عدم حدوث أي تراجع؛ ونتيجة ١٦/١٦ تعني نجاح جميع فحوصات الأمان الداخلية."
-
-msgid "Save settings"
-msgstr "حفظ الإعدادات"
-
-msgid "Scan"
-msgstr "فحص"
-
-msgid "Scan settings"
-msgstr "إعدادات الفحص"
-
+#: includes/class-admin.php:110
 msgid "Scanning…"
 msgstr "جارٍ الفحص…"
 
-msgid "Scope"
-msgstr "النطاق"
-
-msgid "Select All (auto-fixable)"
-msgstr "تحديد الكل (القابلة للإصلاح تلقائيًا)"
-
-msgid "Select at least one item first."
-msgstr "حدّد عنصرًا واحدًا على الأقل أولًا."
-
-msgid "Self-test"
-msgstr "اختبار ذاتي"
-
-msgid "Settings"
-msgstr "الإعدادات"
-
-msgid "Settings saved."
-msgstr "تم حفظ الإعدادات."
-
-msgid "Size"
-msgstr "الحجم"
-
-msgid "Skip filter/query navigation links (e.g. ?product_id=, ?filter_, ?orderby=)"
-msgstr "تخطي روابط التصفية/الاستعلام (مثل ?product_id=، ?filter_، ?orderby=)"
-
-msgid "Something went wrong."
-msgstr "حدث خطأ ما."
-
-msgid "Source"
-msgstr "المصدر"
-
-msgid "Status"
-msgstr "الحالة"
-
-msgid "Stop"
-msgstr "إيقاف"
-
-msgid "Stop the scan now?"
-msgstr "هل تريد إيقاف الفحص الآن؟"
-
-msgid "Stopped"
-msgstr "متوقف"
-
+#: includes/class-admin.php:111
 msgid "Stopping…"
 msgstr "جارٍ الإيقاف…"
 
-msgid "Taxonomies"
-msgstr "التصنيفات"
+#: includes/class-admin.php:112
+msgid "Stopped"
+msgstr "متوقف"
 
-msgid "The URL is rewritten to its final destination inside the Elementor data."
-msgstr "يُعاد كتابة الرابط إلى وجهته النهائية داخل بيانات إلمنتور."
+#: includes/class-admin.php:113
+msgid "Completed"
+msgstr "اكتمل"
 
-msgid "The link is removed from the Elementor widget. The button/text itself is kept (Elementor layout is not altered)."
-msgstr "يُزال الرابط من ودجت إلمنتور مع الإبقاء على الزر/النص نفسه (لا يتغيّر تخطيط إلمنتور)."
+#: includes/class-admin.php:114
+msgid "Stop the scan now?"
+msgstr "هل تريد إيقاف الفحص الآن؟"
 
-msgid "This link is on a blacklisted domain — applying removes the whole link and its anchor text."
-msgstr "هذا الرابط ضمن نطاق في القائمة السوداء — سيؤدي التطبيق إلى إزالة الرابط بأكمله مع نصّه."
+#. translators: %d: number of selected items.
+#: includes/class-admin.php:116
+#, php-format
+msgid "Apply fixes to %d selected item(s)? A backup is kept so you can undo."
+msgstr ""
+"هل تريد تطبيق الإصلاحات على %d عنصرًا محددًا؟ تُحفظ نسخة احتياطية بحيث يمكنك"
+" التراجع."
 
-msgid "Time budget per request (s)"
-msgstr "سقف الوقت لكل طلب (ثانية)"
+#: includes/class-admin.php:117
+msgid "Restore all fixed items to their original content?"
+msgstr "هل تريد استعادة جميع العناصر المُصلَحة إلى محتواها الأصلي؟"
 
-msgid "Treat these codes as broken (unwrap anchor)"
-msgstr "اعتبار هذه الرموز مكسورة (فك الرابط)"
+#: includes/class-admin.php:118
+msgid "Select at least one item first."
+msgstr "حدّد عنصرًا واحدًا على الأقل أولًا."
 
-msgid "Type"
-msgstr "النوع"
+#: includes/class-admin.php:119
+msgid "Applying fixes…"
+msgstr "جارٍ تطبيق الإصلاحات…"
 
-msgid "Undo"
-msgstr "تراجع"
+#. translators: 1: number fixed, 2: number failed, 3: number skipped manually.
+#: includes/class-admin.php:121
+#, php-format
+msgid "Fixed %1$d · failed %2$d · manual skipped %3$d."
+msgstr "تم إصلاح %1$d · فشل %2$d · تم تخطي %3$d يدوي."
 
-msgid "Undo fixes"
-msgstr "التراجع عن الإصلاحات"
+#. translators: %d: number of restored items.
+#: includes/class-admin.php:123
+#, php-format
+msgid "Restored %d item(s)."
+msgstr "تمت استعادة %d عنصرًا."
 
+#: includes/class-admin.php:124
+msgid "Building XLSX…"
+msgstr "جارٍ إنشاء ملف XLSX…"
+
+#: includes/class-admin.php:125 includes/class-admin.php:366
+msgid "No issues found yet. Press Scan to begin."
+msgstr "لم يُعثر على مشكلات بعد. اضغط «فحص» للبدء."
+
+#: includes/class-admin.php:126
+msgid "No items match this filter."
+msgstr "لا توجد عناصر مطابقة لهذه التصفية."
+
+#: includes/class-admin.php:127 includes/class-admin.php:252
+#: includes/class-admin.php:337
+msgid "Broken"
+msgstr "مكسورة"
+
+#: includes/class-admin.php:128 includes/class-admin.php:338
+msgid "Redirect"
+msgstr "إعادة توجيه"
+
+#: includes/class-admin.php:129 includes/class-admin.php:254
+#: includes/class-admin.php:339
+msgid "Manual"
+msgstr "يدوي"
+
+#: includes/class-admin.php:130 includes/class-admin.php:255
+#: includes/class-admin.php:340
+msgid "Blacklist"
+msgstr "القائمة السوداء"
+
+#: includes/class-admin.php:131 includes/class-admin.php:256
+#: includes/class-admin.php:341
+msgid "Ignored"
+msgstr "متجاهَل"
+
+#: includes/class-admin.php:132 includes/class-scanner.php:1768
+msgid "Fixed"
+msgstr "تم الإصلاح"
+
+#: includes/class-admin.php:133
+msgid "Edit"
+msgstr "تحرير"
+
+#: includes/class-admin.php:134
 msgid "View"
 msgstr "عرض"
 
-msgid "When a link points to one of these domains, the whole <a> tag and its anchor text are removed. Empty by default — add your own. Elementor links are shown with a preview and the text is kept."
-msgstr "عندما يشير رابط إلى أحد هذه النطاقات، يُزال وسم <a> بأكمله مع نصّه. القائمة فارغة افتراضيًا — أضف نطاقاتك بنفسك. تُعرض روابط إلمنتور مع معاينة ويُحتفظ بالنص."
+#: includes/class-admin.php:135 includes/class-admin.php:228
+msgid "Self-test"
+msgstr "اختبار ذاتي"
 
-msgid "Yes"
-msgstr "نعم"
+#: includes/class-admin.php:136
+msgid "Preview"
+msgstr "معاينة"
 
-msgid "ZipArchive PHP extension is not available."
-msgstr "إضافة ZipArchive في PHP غير متوفرة."
+#: includes/class-admin.php:137
+msgid "Fix This"
+msgstr "أصلِح هذا"
 
-msgid "ZipArchive is not available on this server."
-msgstr "ZipArchive غير متوفر على هذا الخادم."
+#: includes/class-admin.php:138
+msgid "Undo"
+msgstr "تراجع"
 
-msgid "external"
-msgstr "خارجي"
-
-msgid "internal"
-msgstr "داخلي"
-
+#: includes/class-admin.php:139
 msgid "item(s) fixed — hidden from list"
 msgstr "عنصر تم إصلاحه — أُخفي من القائمة"
 
+#: includes/class-admin.php:140
+msgid "Revert just this one fix (restores the original link)."
+msgstr "التراجع عن هذا الإصلاح فقط (يستعيد الرابط الأصلي)."
+
+#: includes/class-admin.php:141
+msgid "Revert this fix? The original link will be restored."
+msgstr "هل تريد التراجع عن هذا الإصلاح؟ سيُستعاد الرابط الأصلي."
+
+#: includes/class-admin.php:142
+msgid "Fix just this one link now (a backup is kept — you can Undo)."
+msgstr "أصلِح هذا الرابط فقط الآن (تُحفظ نسخة احتياطية — يمكنك التراجع)."
+
+#: includes/class-admin.php:143
+msgid "Fix this one link now? A backup is kept so you can undo."
+msgstr ""
+"هل تريد إصلاح هذا الرابط الآن؟ تُحفظ نسخة احتياطية بحيث يمكنك التراجع."
+
+#: includes/class-admin.php:144 includes/class-admin.php:375
+msgid "Preview change"
+msgstr "معاينة التغيير"
+
+#: includes/class-admin.php:145
+msgid "Before"
+msgstr "قبل"
+
+#: includes/class-admin.php:146
+msgid "After"
+msgstr "بعد"
+
+#: includes/class-admin.php:147 includes/class-admin.php:381
+msgid "Confirm & apply this one"
+msgstr "تأكيد وتطبيق هذا العنصر"
+
+#: includes/class-admin.php:148 includes/class-admin.php:380
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: includes/class-admin.php:149
+msgid "Loading preview…"
+msgstr "جارٍ تحميل المعاينة…"
+
+#: includes/class-admin.php:150
+msgid "No change would be made (link may already be fixed)."
+msgstr "لن يحدث أي تغيير (ربما تم إصلاح الرابط بالفعل)."
+
+#: includes/class-admin.php:151
+msgid ""
+"This link is on a blacklisted domain — applying removes the whole link and "
+"its anchor text."
+msgstr ""
+"هذا الرابط ضمن نطاق في القائمة السوداء — سيؤدي التطبيق إلى إزالة الرابط "
+"بأكمله مع نصّه."
+
+#: includes/class-admin.php:152
+msgid "Bare homepage/root redirect — recorded for reference, not rewritten."
+msgstr ""
+"إعادة توجيه النطاق المجرّد إلى الصفحة الرئيسية — سُجّلت للمرجع فقط ولن تُعاد"
+" كتابتها."
+
+#: includes/class-admin.php:153
+msgid "Elementor content — preview the exact change before applying."
+msgstr "محتوى إلمنتور — عاين التغيير بدقة قبل التطبيق."
+
+#: includes/class-admin.php:154
+msgid "Connection hiccup — retrying…"
+msgstr "خلل في الاتصال — جارٍ إعادة المحاولة…"
+
+#: includes/class-admin.php:155
+msgid "Paused after repeated errors. Press Scan to start a fresh scan."
+msgstr "توقف بعد أخطاء متكررة. اضغط فحص لبدء فحص جديد."
+
+#: includes/class-admin.php:156
+msgid "Settings saved."
+msgstr "حُفظت الإعدادات."
+
+#: includes/class-admin.php:157
+msgid "The settings could not be saved."
+msgstr "تعذّر حفظ الإعدادات."
+
+#: includes/class-admin.php:158
+msgid "The server could not be reached, so nothing was saved."
+msgstr "تعذّر الوصول إلى الخادم، فلم يُحفظ شيء."
+
+#: includes/class-admin.php:159
+msgid ""
+"Reported but not auto-fixable: the destination could not be verified, so "
+"nothing is rewritten. Open Edit and decide by hand."
+msgstr ""
+"تم الإبلاغ عنه لكن لا يمكن إصلاحه تلقائيًا: تعذّر التحقق من الوجهة، لذلك لا "
+"تتم إعادة كتابة أي شيء. افتح التحرير وقرّر يدويًا."
+
+#: includes/class-admin.php:160
+msgid ""
+"Redirect found. It is reported but not rewritten, because the Rewrite "
+"301/302 option is off in Scan settings. Turn it on and scan again to fix "
+"these in one click."
+msgstr ""
+"تم العثور على إعادة توجيه. جرى الإبلاغ عنها دون إعادة كتابتها، لأن خيار "
+"إعادة كتابة 301/302 معطَّل في إعدادات الفحص. فعّله ثم افحص مجددًا لإصلاحها "
+"بنقرة واحدة."
+
+#: includes/class-admin.php:161 includes/class-admin.php:225
+msgid "Refresh sitemap"
+msgstr "تحديث خريطة الموقع"
+
+#: includes/class-admin.php:162
+msgid "Refreshing the sitemap…"
+msgstr "جارٍ تحديث خريطة الموقع…"
+
+#: includes/class-admin.php:163
+msgid "Following the sitemap…"
+msgstr "جارٍ تتبّع خريطة الموقع…"
+
+#: includes/class-admin.php:164
+msgid "The sitemap could not be refreshed."
+msgstr "تعذّر تحديث خريطة الموقع."
+
+#: includes/class-admin.php:165
+msgid ""
+"Found in the XML sitemap, not in page content — fix it where the URL comes "
+"from (delete or repoint the term or post, then refresh the sitemap)."
+msgstr ""
+"وُجد في خريطة الموقع XML لا في محتوى الصفحة. عالجه من مصدره (احذف المصطلح أو"
+" المقالة أو غيّر وجهتها، ثم حدّث خريطة الموقع)."
+
+#: includes/class-admin.php:166
+msgid "internal"
+msgstr "داخلي"
+
+#: includes/class-admin.php:167
+msgid "external"
+msgstr "خارجي"
+
+#: includes/class-admin.php:204
+msgid "Plugin language"
+msgstr "لغة الإضافة"
+
+#: includes/class-admin.php:212
+msgid ""
+"Repairs broken and redirected links across posts, pages and taxonomies — "
+"Elementor & WooCommerce aware."
+msgstr ""
+"يُصلح الروابط المكسورة والمُعاد توجيهها في المقالات والصفحات والتصنيفات — "
+"متوافق مع إلمنتور وووكومرس."
+
+#: includes/class-admin.php:220
+msgid "Scan"
+msgstr "فحص"
+
+#: includes/class-admin.php:221
+msgid "Stop"
+msgstr "إيقاف"
+
+#: includes/class-admin.php:222
+msgid "Export XLSX"
+msgstr "تصدير XLSX"
+
+#: includes/class-admin.php:223
+msgid "Undo fixes"
+msgstr "التراجع عن الإصلاحات"
+
+#: includes/class-admin.php:225
+msgid ""
+"Clears the cached sitemap, reads it back so it is rebuilt, and then checks "
+"every address it lists. Addresses that do not answer 200 are added to the "
+"list below — those are the URLs handed to search engines, and nothing in a "
+"content scan can reach them."
+msgstr ""
+"يمسح خريطة الموقع المخزّنة، ويقرأها مرة أخرى لإعادة بنائها، ثم يفحص كل عنوان"
+" فيها. العناوين التي لا تُجيب بـ 200 تُضاف إلى القائمة أدناه، وهي العناوين "
+"المُسلَّمة لمحركات البحث ولا يصل إليها أي فحص للمحتوى."
+
+#: includes/class-admin.php:227
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: includes/class-admin.php:228
+msgid ""
+"Runs 24 built-in tests that check the plugin still extracts, classifies, "
+"rewrites and blanks links correctly — covering Elementor escaped URLs, "
+"Persian/Arabic filenames, embedded HTML, srcset, CSS url(), entity encoding,"
+" redirect-prefix safety, relative links, redirect classification and image-"
+"widget removal. It only reads test data in memory: your site content is "
+"never touched. Use it after any update to confirm nothing regressed; a "
+"result of 24/24 means all internal safety checks pass."
+msgstr ""
+"يُشغّل 24 اختبارًا داخليًا تتحقق من أن الإضافة لا تزال تستخرج الروابط "
+"وتصنّفها وتعيد كتابتها وتفرّغها بشكل صحيح، وتشمل روابط إلمنتور المُهرّبة، "
+"وأسماء الملفات الفارسية والعربية، وHTML المُضمّن، وsrcset، وأمر url() في "
+"CSS، وترميز الكيانات، وأمان بادئة إعادة التوجيه، والروابط النسبية، وتصنيف "
+"إعادة التوجيه، وإزالة ودجت الصورة. يقرأ بيانات الاختبار في الذاكرة فقط؛ ولا "
+"يُمس محتوى موقعك أبدًا. استخدمه بعد أي تحديث للتأكد من عدم حدوث أي تراجع؛ "
+"ونتيجة 24 من 24 تعني نجاح جميع فحوصات الأمان الداخلية."
+
+#: includes/class-admin.php:250
 msgid "items"
 msgstr "عناصر"
 
+#: includes/class-admin.php:251
+msgid "Issues"
+msgstr "المشكلات"
+
+#: includes/class-admin.php:253
+msgid "Redirects"
+msgstr "إعادات التوجيه"
+
+#: includes/class-admin.php:261
+msgid "Scan settings"
+msgstr "إعدادات الفحص"
+
+#: includes/class-admin.php:263
+msgid "Items per request"
+msgstr "عدد العناصر لكل طلب"
+
+#: includes/class-admin.php:265
+msgid "Lower = gentler on the server."
+msgstr "قيمة أقل = ضغط أخف على الخادم."
+
+#: includes/class-admin.php:266
+msgid "Time budget per request (s)"
+msgstr "سقف الوقت لكل طلب (ثانية)"
+
+#: includes/class-admin.php:268
+msgid "Keeps AJAX calls short to avoid 500/timeout."
+msgstr "يُبقي طلبات AJAX قصيرة لتجنب أخطاء 500/المهلة."
+
+#: includes/class-admin.php:269
+msgid "HTTP timeout per link (s)"
+msgstr "مهلة HTTP لكل رابط (ثانية)"
+
+#: includes/class-admin.php:271
+msgid "Delay between batches (ms)"
+msgstr "التأخير بين الدفعات (مللي ثانية)"
+
+#: includes/class-admin.php:275
+msgid "Rewrite 301/302 to final 200 destination"
+msgstr "إعادة كتابة 301/302 إلى الوجهة النهائية 200"
+
+#: includes/class-admin.php:276
+msgid ""
+"Detection always runs: redirects are reported either way. This only decides "
+"whether the link is rewritten for you."
+msgstr ""
+"الكشف يعمل دائمًا: يتم الإبلاغ عن عمليات إعادة التوجيه في الحالتين. هذا "
+"الخيار يحدّد فقط ما إذا كان الرابط سيُعاد كتابته نيابةً عنك."
+
+#: includes/class-admin.php:278
+msgid "Re-verify 4xx with a browser user-agent (fewer false positives)"
+msgstr "إعادة التحقق من أخطاء 4xx بوكيل مستخدم للمتصفح (نتائج خاطئة أقل)"
+
+#: includes/class-admin.php:280
+msgid "Check external links only (skip links to this same site)"
+msgstr "فحص الروابط الخارجية فقط (تخطي روابط هذا الموقع نفسه)"
+
+#: includes/class-admin.php:282
+msgid ""
+"Skip filter/query navigation links (e.g. ?product_id=, ?filter_, ?orderby=)"
+msgstr "تخطي روابط التصفية/الاستعلام (مثل ?product_id=، ?filter_، ?orderby=)"
+
+#: includes/class-admin.php:284
+msgid "Auto-ignore bare homepage redirects (e.g. site.com → site.com/home)"
+msgstr ""
+"تجاهل تلقائي لإعادة توجيه النطاق المجرّد إلى الصفحة الرئيسية (مثل site.com →"
+" site.com/home)"
+
+#: includes/class-admin.php:286
+msgid ""
+"Delete broken images (404) and their Elementor placeholder widget from the "
+"page"
+msgstr ""
+"حذف الصور المكسورة (404) وودجت العنصر النائب الخاص بها في إلمنتور من الصفحة"
+
+#: includes/class-admin.php:288
+msgid ""
+"Only report links that actually appear on the rendered front page (user-"
+"agent verification)"
+msgstr ""
+"الإبلاغ فقط عن الروابط التي تظهر فعلًا في الصفحة المعروضة للزائر (تحقق user-"
+"agent)"
+
+#: includes/class-admin.php:290
+msgid ""
+"After clearing the sitemap cache, follow the sitemap and check every address"
+" it lists"
+msgstr "بعد مسح ذاكرة خريطة الموقع، تتبّع الخريطة وافحص كل عنوان مُدرج فيها"
+
+#: includes/class-admin.php:292
+msgid "Treat these codes as broken (unwrap anchor)"
+msgstr "اعتبار هذه الرموز مكسورة (فك الرابط)"
+
+#: includes/class-admin.php:300
+msgid ""
+"Never touch links with these query keys (functional links: cart, wishlist, "
+"login…)"
+msgstr ""
+"عدم لمس الروابط التي تحتوي على مفاتيح الاستعلام هذه (روابط وظيفية: السلة، "
+"المفضلة، تسجيل الدخول…)"
+
+#: includes/class-admin.php:302
+msgid ""
+"Comma or newline separated. Protects WooCommerce and login/gated links."
+msgstr "مفصولة بفاصلة أو بسطر جديد. يحمي روابط ووكومرس وروابط تسجيل الدخول."
+
+#: includes/class-admin.php:304
+msgid "Post types"
+msgstr "أنواع المحتوى"
+
+#: includes/class-admin.php:309
+msgid "All checked = scan everything."
+msgstr "تحديد الكل = فحص كل شيء."
+
+#: includes/class-admin.php:312
+msgid "Taxonomies"
+msgstr "التصنيفات"
+
+#: includes/class-admin.php:320
+msgid "Exclude domains (one per line)"
+msgstr "استثناء نطاقات (نطاق واحد في كل سطر)"
+
+#: includes/class-admin.php:322
+msgid "Links to these domains are never scanned or reported."
+msgstr "روابط هذه النطاقات لا تُفحص ولا يُبلّغ عنها أبدًا."
+
+#: includes/class-admin.php:324
+msgid "Blacklist domains — remove link AND its text (one per line)"
+msgstr ""
+"نطاقات القائمة السوداء — إزالة الرابط ونصّه معًا (نطاق واحد في كل سطر)"
+
+#: includes/class-admin.php:326
+msgid ""
+"When a link points to one of these domains, the whole <a> tag and its anchor"
+" text are removed. Empty by default — add your own. Elementor links are "
+"shown with a preview and the text is kept."
+msgstr ""
+"عندما يشير رابط إلى أحد هذه النطاقات، يُزال وسم <a> بأكمله مع نصّه. القائمة "
+"فارغة افتراضيًا — أضف نطاقاتك بنفسك. تُعرض روابط إلمنتور مع معاينة ويُحتفظ "
+"بالنص."
+
+#: includes/class-admin.php:329
+msgid "Save settings"
+msgstr "حفظ الإعدادات"
+
+#: includes/class-admin.php:336
+msgid "All"
+msgstr "الكل"
+
+#: includes/class-admin.php:342
+msgid "External only"
+msgstr "الخارجية فقط"
+
+#: includes/class-admin.php:344
+msgid "Filter by URL or source…"
+msgstr "تصفية حسب الرابط أو المصدر…"
+
+#: includes/class-admin.php:348
+msgid "Select All (auto-fixable)"
+msgstr "تحديد الكل (القابلة للإصلاح تلقائيًا)"
+
+#: includes/class-admin.php:349
+msgid "Run Batch Fix"
+msgstr "تشغيل الإصلاح الجماعي"
+
+#: includes/class-admin.php:350
 msgid "selected"
 msgstr "محدد"
 
+#: includes/class-admin.php:357 includes/class-scanner.php:1759
+msgid "Source"
+msgstr "المصدر"
+
+#: includes/class-admin.php:358 includes/class-scanner.php:1763
+msgid "Anchor text"
+msgstr "نص المرسى"
+
+#: includes/class-admin.php:359
+msgid "Link"
+msgstr "رابط"
+
+#: includes/class-admin.php:360
+msgid "Redirect target"
+msgstr "وجهة إعادة التوجيه"
+
+#: includes/class-admin.php:361 includes/class-scanner.php:1765
+msgid "Status"
+msgstr "الحالة"
+
+#: includes/class-admin.php:362 includes/class-scanner.php:1766
+msgid "Action"
+msgstr "إجراء"
+
+#: includes/class-ajax.php:41
+msgid "Insufficient permissions."
+msgstr "صلاحيات غير كافية."
+
+#: includes/class-ajax.php:84
+msgid "No items selected."
+msgstr "لم يتم تحديد أي عنصر."
+
+#: includes/class-ajax.php:141
+msgid "Item not found."
+msgstr "العنصر غير موجود."
+
+#: includes/class-ajax.php:173
+msgid "Missing item id."
+msgstr "معرّف العنصر مفقود."
+
+#: includes/class-ajax.php:206
+msgid "The report file could not be written."
+msgstr "تعذّرت كتابة ملف التقرير."
+
+#: includes/class-reset.php:37
+msgid "Not allowed."
+msgstr "غير مسموح."
+
+#: includes/class-reset.php:64
+msgid "Reset scan"
+msgstr "إعادة تعيين الفحص"
+
+#: includes/class-reset.php:65
+msgid ""
+"Reset the scan? This clears the current scan progress and results so you can"
+" start fresh. It does NOT change your site content."
+msgstr ""
+"هل تريد إعادة تعيين الفحص؟ سيؤدي ذلك إلى مسح تقدّم الفحص الحالي ونتائجه "
+"لتبدأ من جديد. لن يغيّر ذلك محتوى موقعك."
+
+#: includes/class-reset.php:66
+msgid "Resetting…"
+msgstr "جارٍ إعادة التعيين…"
+
+#: includes/class-scanner.php:1674
+msgid ""
+"The link is removed from the Elementor widget. The button/text itself is "
+"kept (Elementor layout is not altered)."
+msgstr ""
+"يُزال الرابط من ودجت إلمنتور مع الإبقاء على الزر/النص نفسه (لا يتغيّر تخطيط "
+"إلمنتور)."
+
+#: includes/class-scanner.php:1675
+msgid ""
+"The URL is rewritten to its final destination inside the Elementor data."
+msgstr "يُعاد كتابة الرابط إلى وجهته النهائية داخل بيانات إلمنتور."
+
+#: includes/class-scanner.php:1695
+msgid "Removes the whole link INCLUDING its anchor text."
+msgstr "يزيل الرابط بأكمله بما في ذلك نصّه."
+
+#: includes/class-scanner.php:1697
+msgid "Removes the link but keeps its anchor text."
+msgstr "يزيل الرابط ويُبقي نصّه."
+
+#: includes/class-scanner.php:1698
+msgid "Rewrites the link to its final destination."
+msgstr "يعيد كتابة الرابط إلى وجهته النهائية."
+
+#: includes/class-scanner.php:1701
+msgid "(link and its text removed)"
+msgstr "(تمت إزالة الرابط ونصّه)"
+
+#: includes/class-scanner.php:1747
+msgid "ZipArchive PHP extension is not available."
+msgstr "إضافة ZipArchive في PHP غير متوفرة."
+
+#: includes/class-scanner.php:1760
+msgid "Type"
+msgstr "النوع"
+
+#: includes/class-scanner.php:1761
+msgid "Field"
+msgstr "الحقل"
+
+#: includes/class-scanner.php:1762
+msgid "Scope"
+msgstr "النطاق"
+
+#: includes/class-scanner.php:1764
+msgid "Original URL"
+msgstr "الرابط الأصلي"
+
+#: includes/class-scanner.php:1767
+msgid "Final URL"
+msgstr "الرابط النهائي"
+
+#: includes/class-scanner.php:1781
+msgid "Yes"
+msgstr "نعم"
+
+#: includes/class-scanner.php:1781
+msgid "No"
+msgstr "لا"
+
+#: includes/class-scanner.php:1798
+msgid "Could not create XLSX file."
+msgstr "تعذّر إنشاء ملف XLSX."
+
+#: includes/class-sitemap-provider.php:62
+msgid "the WordPress sitemap"
+msgstr "خريطة موقع ووردبريس"
+
+#. translators: %d: the HTTP status code the sitemap answered with.
+#: includes/class-sitemap-provider.php:156
+#, php-format
+msgid "the address answered with status %d"
+msgstr "أجاب العنوان بالحالة %d"
+
+#: includes/class-sitemap-provider.php:203
+msgid "no sitemap address could be worked out for this site"
+msgstr "تعذّر استنتاج عنوان خريطة موقع لهذا الموقع"
+
+#: includes/class-sitemap-provider.php:264 includes/class-sitemap-scan.php:101
+msgid "No sitemap was found on this site, so there is nothing to refresh."
+msgstr "لم يُعثر على خريطة موقع هنا، فلا شيء لتحديثه."
+
+#. translators: %s: the reason the sitemap could not be read, in lower case.
+#: includes/class-sitemap-provider.php:285
+#, php-format
+msgid "The cache was cleared, but the sitemap could not be read back: %s."
+msgstr "مُسحت الذاكرة، لكن تعذّرت قراءة خريطة الموقع: %s."
+
+#. translators: 1: child sitemaps rebuilt so far, 2: child sitemaps in total,
+#. 3: URLs counted so far.
+#: includes/class-sitemap-provider.php:293
+#, php-format
+msgid ""
+"%1$d of %2$d sitemaps rebuilt, %3$s URLs so far. The rest rebuild when they "
+"are next requested."
+msgstr ""
+"أُعيد بناء %1$d من %2$d خريطة موقع، و%3$s رابط حتى الآن. يُعاد بناء البقية "
+"عند طلبها."
+
+#. translators: 1: number of sitemaps rebuilt, 2: number of URLs they list.
+#: includes/class-sitemap-provider.php:298
+#, php-format
+msgid "%1$d sitemap rebuilt, %2$s URLs."
+msgid_plural "%1$d sitemaps rebuilt, %2$s URLs."
+msgstr[0] "أُعيد بناء %1$d خريطة موقع، %2$s رابط."
+msgstr[1] "أُعيد بناء %1$d خريطة موقع، %2$s رابط."
+
+#: includes/class-sitemap-scan.php:123
+msgid "The sitemap could not be read back, so nothing was followed."
+msgstr "تعذّرت قراءة خريطة الموقع، فلم يُتتبّع شيء."
+
+#: includes/class-sitemap-scan.php:215
+msgid "XML sitemap"
+msgstr "خريطة الموقع XML"
+
+#. translators: %d: the HTTP status code the sitemap address answered with.
+#: includes/class-sitemap-scan.php:224
+#, php-format
+msgid "Listed in the sitemap but answers HTTP %d"
+msgstr "مُدرج في خريطة الموقع لكنه يُجيب بـ HTTP %d"
+
+#. translators: %s: number of sitemap addresses checked.
+#: includes/class-sitemap-scan.php:262
+#, php-format
+msgid "Sitemap refreshed. All %s addresses in it answer correctly."
+msgstr "حُدِّثت خريطة الموقع. جميع العناوين %s فيها تُجيب بشكل صحيح."
+
+#. translators: 1: number of addresses that did not answer 200, 2: number of
+#. sitemap addresses checked.
+#: includes/class-sitemap-scan.php:267
+#, php-format
+msgid ""
+"Sitemap refreshed. %1$s of %2$s addresses in it do not answer 200 and were "
+"added to the list below."
+msgstr ""
+"حُدِّثت خريطة الموقع. %1$s من %2$s عنوانًا فيها لا تُجيب بـ 200 وأُضيفت إلى "
+"القائمة أدناه."
+
+#: megop-link-nurse.php:33
+msgid ""
+"Megop Link Nurse is already loaded by another plugin (an older Megop SEO "
+"build). Update Megop SEO so only one copy runs."
+msgstr ""
+"تم تحميل Megop Link Nurse مسبقًا بواسطة إضافة أخرى (إصدار قديم من Megop "
+"SEO). حدّث Megop SEO ليعمل نسخة واحدة فقط."
+
+#: assets/js/admin.js:451
+msgid "Click to filter by this group"
+msgstr "انقر للتصفية حسب هذه المجموعة"

@@ -30,7 +30,7 @@ class MEGOLINU_Settings {
 			'ignore_homepage_redirects' => 1,
 			'remove_broken_images'      => 0,
 			'verify_front'              => 1,
-			'ui_lang'                   => 'en',
+			'sitemap_follow'            => 1,
 			'skip_query_urls'           => 1,
 			'poll_delay'       => 250,
 			'max_retries'      => 4,
@@ -55,6 +55,7 @@ class MEGOLINU_Settings {
 		$out['follow_redirects'] = ! empty( $in['follow_redirects'] ) ? 1 : 0;
 		$out['skip_internal']    = ! empty( $in['skip_internal'] ) ? 1 : 0;
 		$out['verify_404']       = ! empty( $in['verify_404'] ) ? 1 : 0;
+		$out['sitemap_follow']   = ! empty( $in['sitemap_follow'] ) ? 1 : 0;
 		$out['poll_delay']       = max( 0, min( 3000, absint( $in['poll_delay'] ?? $d['poll_delay'] ) ) );
 		$out['max_retries']      = max( 0, min( 10, absint( $in['max_retries'] ?? $d['max_retries'] ) ) );
 
@@ -117,7 +118,6 @@ class MEGOLINU_Settings {
 		$out['ignore_homepage_redirects'] = ! empty( $in['ignore_homepage_redirects'] ) ? 1 : 0;
 		$out['remove_broken_images']       = ! empty( $in['remove_broken_images'] ) ? 1 : 0;
 		$out['verify_front']               = ! empty( $in['verify_front'] ) ? 1 : 0;
-		$out['ui_lang']                    = ( isset( $in['ui_lang'] ) && in_array( $in['ui_lang'], array( 'en', 'fa', 'ar' ), true ) ) ? $in['ui_lang'] : 'en';
 		$out['skip_query_urls']           = ! empty( $in['skip_query_urls'] ) ? 1 : 0;
 
 		update_option( self::OPTION, $out, false );

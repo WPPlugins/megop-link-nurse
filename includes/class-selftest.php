@@ -116,6 +116,54 @@ class MEGOLINU_Selftest {
 		$prop->setValue( null, null );
 		$add( 'rank_math_chain_loop_safe', is_array( $res ) && ! empty( $res['to'] ) );
 
+		// 17-20. Redirect classification. Until 8.0.1 the whole redirect branch
+		// sat behind the "Rewrite 301/302" setting, so with rewriting off every
+		// redirected link on the site was classified healthy and never reported.
+		$cl      = $mm( 'classify' );
+		$s_on    = array_merge( $st, array( 'follow_redirects' => 1 ) );
+		$s_off   = array_merge( $st, array( 'follow_redirects' => 0 ) );
+		$src     = home_url( '/st-old/' );
+		$live    = array( 'code' => 301, 'final_url' => home_url( '/st-new/' ), 'final_code' => 200 );
+		$dead    = array( 'code' => 301, 'final_url' => home_url( '/st-gone/' ), 'final_code' => 404 );
+		$unknown = array( 'code' => 302, 'final_url' => '', 'final_code' => 0 );
+
+		$v = $cl->invoke( null, $src, $live, $s_off );
+		$add( 'classify_reports_redirect_when_rewrite_off', 'ok' !== $v['action'] && $v['final_url'] === home_url( '/st-new/' ) );
+
+		$v = $cl->invoke( null, $src, $live, $s_on );
+		$add( 'classify_redirect_fixable_when_rewrite_on', 'redirect' === $v['action'] );
+
+		$v = $cl->invoke( null, $src, $dead, $s_on );
+		$add( 'classify_dead_end_redirect_is_broken', 'broken' === $v['action'] );
+
+		$v = $cl->invoke( null, $src, $unknown, $s_on );
+		$add( 'classify_unverified_target_not_rewritten', 'manual' === $v['action'] );
+
+		// 21-24. Relative hrefs. Until 8.0.2 extract_links() dropped everything that
+		// did not start with http, so on a site whose internal links are written as
+		// /path/ the scanner saw only the external ones. On the site this plugin is
+		// developed against that was 332 of 1,373 links, across 188 of 364 items.
+		$hbase = home_url( '/some-post/' );
+		$hhost = untrailingslashit( home_url() );
+		$html  = '<p><a href="/product/x/">t</a> <a href="mailto:a@b.c">m</a> <a href="#top">f</a>'
+			. ' <a href="' . $hhost . '/abs/">a</a></p>';
+		$map   = MEGOLINU_Scanner::extract_links_map( $html, $st, 'post_content', $hbase );
+		$add( 'extract_resolves_root_relative', isset( $map[ $hhost . '/product/x/' ] ) && '/product/x/' === $map[ $hhost . '/product/x/' ] );
+		$add( 'extract_keeps_absolute_untouched', isset( $map[ $hhost . '/abs/' ] ) && $hhost . '/abs/' === $map[ $hhost . '/abs/' ] );
+		$add( 'extract_skips_non_http_targets', 2 === count( $map ) );
+
+		// A repair has to find the string the author wrote, not the absolute form
+		// the checker used.
+		$row = array(
+			'action'    => 'redirect',
+			'url'       => $hhost . '/product/x/',
+			'raw_url'   => '/product/x/',
+			'final_url' => $hhost . '/category/y/',
+			'field'     => 'post_content',
+		);
+		$o = $tr->invoke( null, '<p><a href="/product/x/">t</a></p>', $row, $st );
+		$add( 'transform_rewrites_stored_relative_form', false !== strpos( $o, 'href="/category/y/"' ) && false === strpos( $o, '/product/x/' ) );
+
 		$passed = 0;
 		foreach ( $c as $case ) { if ( $case['pass'] ) { $passed++; } }
 		return array( 'passed' => $passed, 'total' => count( $c ), 'cases' => $c );

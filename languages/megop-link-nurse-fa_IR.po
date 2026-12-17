@@ -1,433 +1,761 @@
-# translation
+#
 msgid ""
-msgstr "Project-Id-Version: Megop Link Nurse\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fa_IR\nPlural-Forms: nplurals=2; plural=(n==0 || n==1) ? 0 : 1;\n"
-
-msgid "(link and its text removed)"
-msgstr "(لینک و متن آن حذف شد)"
-
-msgid "Action"
-msgstr "عملیات"
-
-msgid "After"
-msgstr "بعد"
-
-msgid "All"
-msgstr "همه"
-
-msgid "All checked = scan everything."
-msgstr "همه انتخاب = اسکن همه‌چیز."
-
-msgid "Anchor text"
-msgstr "متن لینک"
-
-msgid "Apply fixes to %d selected item(s)? A backup is kept so you can undo."
-msgstr "اصلاح %d مورد انتخاب‌شده اعمال شود؟ پشتیبان نگه داشته می‌شود و قابل بازگردانی است."
-
-msgid "Applying fixes…"
-msgstr "در حال اعمال اصلاحات…"
-
-msgid "Are you absolutely sure? This cannot be undone (a pre-restore snapshot will be saved automatically)."
-msgstr "کاملاً مطمئن هستید؟ این عمل بازگشت‌پذیر نیست (نسخه‌ای خودکار پیش از بازگردانی ذخیره می‌شود)."
-
-msgid "Auto-ignore bare homepage redirects (e.g. site.com → site.com/home)"
-msgstr "نادیده‌گرفتن خودکار ریدایرکت دامنه‌ی خالی به صفحه‌ی اصلی (مثل site.com → site.com/home)"
-
-msgid "Backup & Restore"
-msgstr "پشتیبان‌گیری و بازگردانی"
-
-msgid "Backup contains unexpected paths; restore aborted."
-msgstr "فایل پشتیبان مسیرهای غیرمنتظره دارد؛ بازگردانی متوقف شد."
-
-msgid "Backup created ✓"
-msgstr "پشتیبان ساخته شد ✓"
-
-msgid "Backup file"
-msgstr "فایل پشتیبان"
-
-msgid "Backup file not found."
-msgstr "فایل پشتیبان پیدا نشد."
-
-msgid "Backups are stored on your server at:"
-msgstr "پشتیبان‌ها روی سرور شما در این مسیر ذخیره می‌شوند:"
-
-msgid "Bare homepage/root redirect — recorded for reference, not rewritten."
-msgstr "ریدایرکت دامنه‌ی خالی به صفحه‌ی اصلی — فقط برای اطلاع ثبت شد و بازنویسی نمی‌شود."
-
-msgid "Before"
-msgstr "قبل"
-
-msgid "Blacklist"
-msgstr "لیست سیاه"
-
-msgid "Blacklist domains — remove link AND its text (one per line)"
-msgstr "دامنه‌های لیست سیاه — حذف لینک و متن آن (هر خط یک دامنه)"
-
-msgid "Broken"
-msgstr "شکسته"
-
-msgid "Building XLSX…"
-msgstr "در حال ساخت فایل XLSX…"
-
-msgid "Cancel"
-msgstr "انصراف"
-
-msgid "Check external links only (skip links to this same site)"
-msgstr "فقط لینک‌های خارجی بررسی شوند (لینک‌های داخلی رد می‌شوند)"
-
-msgid "Comma or newline separated. Protects WooCommerce and login/gated links."
-msgstr "با کاما یا خط جدید جدا کنید. لینک‌های ووکامرس و ورود را در امان نگه می‌دارد."
-
-msgid "Completed"
-msgstr "تکمیل شد"
-
-msgid "Confirm & apply this one"
-msgstr "تأیید و اعمال همین مورد"
-
-msgid "Connection hiccup — retrying…"
-msgstr "اختلال اتصال — تلاش دوباره…"
-
-msgid "Could not create XLSX file."
-msgstr "ساخت فایل XLSX ممکن نشد."
-
-msgid "Could not create the backup file."
-msgstr "ساخت فایل پشتیبان ممکن نشد."
-
-msgid "Could not open the backup file."
-msgstr "باز کردن فایل پشتیبان ممکن نشد."
-
-msgid "Create backup now"
-msgstr "همین حالا پشتیبان بگیر"
-
-msgid "Creating backup…"
-msgstr "در حال ساخت پشتیبان…"
-
-msgid "Date"
-msgstr "تاریخ"
-
-msgid "Delay between batches (ms)"
-msgstr "فاصله بین دسته‌ها (میلی‌ثانیه)"
-
-msgid "Delete broken images (404) and their Elementor placeholder widget from the page"
-msgstr "حذف تصاویر شکسته (404) و ویجت جای‌نگه‌دار المنتورشان از صفحه"
-
-msgid "Edit"
-msgstr "ویرایش"
-
-msgid "Elementor content — preview the exact change before applying."
-msgstr "محتوای المنتور — پیش از اعمال، تغییر دقیق را پیش‌نمایش کنید."
-
-msgid "Elementor/broken items are marked Manual — open Edit and remove the link by hand (auto-editing Elementor content is unsafe)."
-msgstr "موارد شکسته‌ی المنتور «دستی» علامت می‌خورند — از «ویرایش» باز کنید و دستی حذف کنید."
-
-msgid "Exclude domains (one per line)"
-msgstr "دامنه‌های مستثنا (هر خط یک دامنه)"
-
-msgid "Export XLSX"
-msgstr "خروجی XLSX"
-
-msgid "External only"
-msgstr "فقط خارجی"
-
-msgid "Field"
-msgstr "فیلد"
-
-msgid "Filter by URL or source…"
-msgstr "فیلتر بر اساس آدرس یا منبع…"
-
-msgid "Final URL"
-msgstr "آدرس نهایی"
-
-msgid "Fix This"
-msgstr "برطرف کن"
-
-msgid "Fix just this one link now (a backup is kept — you can Undo)."
-msgstr "همین یک لینک را الان برطرف کن (پشتیبان نگه داشته می‌شود)."
-
-msgid "Fix this one link now? A backup is kept so you can undo."
-msgstr "این لینک الان برطرف شود؟ پشتیبان نگه داشته می‌شود."
-
-msgid "Fixed"
-msgstr "برطرف شد"
-
-msgid "Fixed %1$d · failed %2$d · manual skipped %3$d."
-msgstr "%1$d برطرف شد · %2$d ناموفق · %3$d دستی رد شد."
-
-msgid "HTTP timeout per link (s)"
-msgstr "مهلت HTTP هر لینک (ثانیه)"
-
-msgid "Idle"
-msgstr "آماده"
-
-msgid "Ignored"
-msgstr "نادیده"
-
-msgid "Insufficient permissions."
-msgstr "دسترسی کافی ندارید."
-
-msgid "Issues"
-msgstr "مشکلات"
-
-msgid "Item not found."
-msgstr "مورد پیدا نشد."
-
-msgid "Items per request"
-msgstr "تعداد آیتم در هر درخواست"
-
-msgid "Keeps AJAX calls short to avoid 500/timeout."
-msgstr "درخواست‌ها را کوتاه نگه می‌دارد تا خطای 500/timeout پیش نیاید."
-
-msgid "Link"
-msgstr "لینک"
-
-msgid "Links to these domains are never scanned or reported."
-msgstr "لینک‌های این دامنه‌ها هرگز بررسی یا گزارش نمی‌شوند."
-
-msgid "Loading preview…"
-msgstr "در حال بارگذاری پیش‌نمایش…"
-
-msgid "Loading…"
-msgstr "در حال بارگذاری…"
-
-msgid "Lower = gentler on the server."
-msgstr "عدد کمتر = فشار کمتر روی سرور."
-
-msgid "Manual"
-msgstr "دستی"
-
+msgstr ""
+"Project-Id-Version: megop-link-nurse\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: megop-link-nurse\n"
+
+#. Plugin Name of the plugin
+#: megop-link-nurse.php includes/class-admin.php:49
+#: includes/class-admin.php:210
 msgid "Megop Link Nurse"
 msgstr "Megop Link Nurse"
 
-msgid "Missing item id."
-msgstr "شناسه‌ی مورد ارسال نشده است."
+#. Plugin URI of the plugin
+#: megop-link-nurse.php
+msgid "https://wordpress.org/plugins/megop-link-nurse/"
+msgstr ""
 
-msgid "Never touch links with these query keys (functional links: cart, wishlist, login…)"
-msgstr "به لینک‌های دارای این کلیدهای کوئری دست نزن (لینک‌های عملیاتی: سبد خرید، علاقه‌مندی، ورود…)"
+#. Description of the plugin
+#: megop-link-nurse.php
+msgid ""
+"Scans posts, pages, products, taxonomies and Elementor templates for broken "
+"(404/410) and redirected (301/302) links, including relative links and "
+"sitemap URLs. Unwraps dead anchors (keeping their text), rewrites redirects "
+"to their final destination, keeps a backup of every fix with one-click undo,"
+" and exports XLSX reports."
+msgstr ""
+"نوشته‌ها، برگه‌ها، محصولات، تاکسونومی‌ها و قالب‌های المنتور را برای لینک‌های"
+" خراب (404/410) و ریدایرکت‌شده (301/302) می‌گردد، از جمله لینک‌های نسبی و "
+"آدرس‌های نقشه سایت. لینک مرده را برمی‌دارد و متنش را نگه می‌دارد، ریدایرکت "
+"را به مقصد نهایی بازنویسی می‌کند، از هر اصلاح پشتیبان می‌گیرد و با یک کلیک "
+"برگشت‌پذیر است، و گزارش XLSX می‌سازد."
 
-msgid "No"
-msgstr "خیر"
+#. Author of the plugin
+#: megop-link-nurse.php
+msgid "Mohammad Ghasemi"
+msgstr "محمد قاسمی"
 
-msgid "No backups yet. Click “Create backup now”."
-msgstr "هنوز پشتیبانی وجود ندارد. روی «همین حالا پشتیبان بگیر» بزنید."
+#. Author URI of the plugin
+#: megop-link-nurse.php
+msgid "https://megop.org"
+msgstr ""
 
-msgid "No change would be made (link may already be fixed)."
-msgstr "تغییری اعمال نمی‌شود (احتمالاً قبلاً برطرف شده است)."
-
-msgid "No issues found yet. Press Scan to begin."
-msgstr "هنوز مشکلی پیدا نشده. برای شروع «اسکن» را بزنید."
-
-msgid "No items match this filter."
-msgstr "هیچ موردی با این فیلتر مطابقت ندارد."
-
-msgid "No items selected."
-msgstr "موردی انتخاب نشده است."
-
-msgid "Not allowed."
-msgstr "مجاز نیست."
-
-msgid "Only report links that actually appear on the rendered front page (user-agent verification)"
-msgstr "فقط لینک‌هایی گزارش شوند که واقعاً در صفحه‌ی رندرشده‌ی سایت دیده می‌شوند (راستی‌آزمایی user-agent)"
-
+#: includes/class-admin.php:42
 msgid "Open"
 msgstr "باز کردن"
 
-msgid "Original URL"
-msgstr "آدرس اصلی"
+#: includes/class-admin.php:50
+msgid "Link Nurse"
+msgstr "Link Nurse"
 
-msgid "Paused after repeated errors. Press Scan to resume."
-msgstr "به دلیل خطاهای مکرر متوقف شد. برای ادامه «اسکن» را بزنید."
+#: includes/class-admin.php:109 includes/class-admin.php:231
+msgid "Idle"
+msgstr "آماده"
 
-msgid "Post types"
-msgstr "انواع نوشته"
-
-msgid "Preview"
-msgstr "پیش‌نمایش"
-
-msgid "Preview change"
-msgstr "پیش‌نمایش تغییر"
-
-msgid "Re-verify 4xx with a browser user-agent (fewer false positives)"
-msgstr "بررسی دوباره‌ی خطاهای 4xx با user-agent مرورگر (خطای کاذب کمتر)"
-
-msgid "Redirect"
-msgstr "ریدایرکت"
-
-msgid "Redirect target"
-msgstr "مقصد ریدایرکت"
-
-msgid "Redirects"
-msgstr "ریدایرکت‌ها"
-
-msgid "Removes the link but keeps its anchor text."
-msgstr "لینک را حذف می‌کند ولی متن آن را نگه می‌دارد."
-
-msgid "Removes the whole link INCLUDING its anchor text."
-msgstr "کل لینک را همراه با متن آن حذف می‌کند."
-
-msgid "Repairs broken and redirected links across posts, pages and taxonomies — Elementor & WooCommerce aware."
-msgstr "لینک‌های شکسته و ریدایرکت‌شده را در نوشته‌ها، برگه‌ها و طبقه‌بندی‌ها ترمیم می‌کند — سازگار با المنتور و ووکامرس."
-
-msgid "Reset scan"
-msgstr "ریست اسکن"
-
-msgid "Reset the scan? This clears the current scan progress and results so you can start fresh. It does NOT change your site content."
-msgstr "اسکن ریست شود؟ پیشرفت و نتایج فعلی پاک می‌شود تا از نو شروع کنید. محتوای سایت شما تغییری نمی‌کند."
-
-msgid "Resetting…"
-msgstr "در حال ریست…"
-
-msgid "Restore"
-msgstr "بازگردانی"
-
-msgid "Restore all fixed items to their original content?"
-msgstr "همه‌ی موارد برطرف‌شده به محتوای اصلی بازگردانده شوند؟"
-
-msgid "Restore failed while extracting files."
-msgstr "بازگردانی هنگام استخراج فایل‌ها ناموفق بود."
-
-msgid "Restore this backup? It will overwrite the plugin files with this saved version."
-msgstr "این پشتیبان بازگردانی شود؟ فایل‌های افزونه با این نسخه جایگزین می‌شوند."
-
-msgid "Restored %d item(s)."
-msgstr "%d مورد بازگردانده شد."
-
-msgid "Restored ✓ — reload the page to see the restored version."
-msgstr "بازگردانی شد ✓ — برای دیدن نسخه‌ی بازگردانده، صفحه را تازه کنید."
-
-msgid "Restoring…"
-msgstr "در حال بازگردانی…"
-
-msgid "Revert just this one fix (restores the original link)."
-msgstr "فقط همین اصلاح برگردانده شود (لینک اصلی بازمی‌گردد)."
-
-msgid "Revert this fix? The original link will be restored."
-msgstr "این اصلاح برگردانده شود؟ لینک اصلی بازگردانده می‌شود."
-
-msgid "Rewrite 301/302 to final 200 destination"
-msgstr "بازنویسی 301/302 به مقصد نهایی 200"
-
-msgid "Rewrites the link to its final destination."
-msgstr "لینک را به مقصد نهایی‌اش بازنویسی می‌کند."
-
-msgid "Run Batch Fix"
-msgstr "اجرای اصلاح گروهی"
-
-msgid "Run the built-in regression self-test"
-msgstr "اجرای خودآزمای رگرسیون داخلی"
-
-msgid "Runs 16 built-in tests that check the plugin still extracts, rewrites and blanks links correctly — covering Elementor escaped URLs, Persian/Arabic filenames, embedded HTML, srcset, CSS url(), entity encoding, redirect-prefix safety and image-widget removal. It only reads test data in memory: your site content is never touched. Use it after any update to confirm nothing regressed; a result of 16/16 means all internal safety checks pass."
-msgstr "۱۶ تست داخلی را اجرا می‌کند که بررسی می‌کنند افزونه هنوز لینک‌ها را درست استخراج، بازنویسی و خالی می‌کند — شامل آدرس‌های escape‌شده‌ی المنتور، نام فایل‌های فارسی/عربی، HTML جاسازی‌شده، srcset، دستور url() در CSS، کدگذاری entity، ایمنی پیشوند ریدایرکت و حذف ویجت تصویر. فقط داده‌ی آزمایشی را در حافظه می‌خواند؛ محتوای سایت شما هرگز دست‌نمی‌خورد. بعد از هر به‌روزرسانی آن را اجرا کنید تا مطمئن شوید چیزی خراب نشده؛ نتیجه‌ی ۱۶/۱۶ یعنی همه‌ی بررسی‌های ایمنی داخلی موفق بوده‌اند."
-
-msgid "Save settings"
-msgstr "ذخیره‌ی تنظیمات"
-
-msgid "Scan"
-msgstr "اسکن"
-
-msgid "Scan settings"
-msgstr "تنظیمات اسکن"
-
+#: includes/class-admin.php:110
 msgid "Scanning…"
 msgstr "در حال اسکن…"
 
-msgid "Scope"
-msgstr "محدوده"
-
-msgid "Select All (auto-fixable)"
-msgstr "انتخاب همه (قابل اصلاح خودکار)"
-
-msgid "Select at least one item first."
-msgstr "ابتدا حداقل یک مورد را انتخاب کنید."
-
-msgid "Self-test"
-msgstr "خودآزما"
-
-msgid "Settings"
-msgstr "تنظیمات"
-
-msgid "Settings saved."
-msgstr "تنظیمات ذخیره شد."
-
-msgid "Size"
-msgstr "حجم"
-
-msgid "Skip filter/query navigation links (e.g. ?product_id=, ?filter_, ?orderby=)"
-msgstr "رد شدن از لینک‌های فیلتر/کوئری (مثل ?product_id=، ?filter_، ?orderby=)"
-
-msgid "Something went wrong."
-msgstr "مشکلی پیش آمد."
-
-msgid "Source"
-msgstr "منبع"
-
-msgid "Status"
-msgstr "وضعیت"
-
-msgid "Stop"
-msgstr "توقف"
-
-msgid "Stop the scan now?"
-msgstr "اسکن همین حالا متوقف شود؟"
-
-msgid "Stopped"
-msgstr "متوقف شد"
-
+#: includes/class-admin.php:111
 msgid "Stopping…"
 msgstr "در حال توقف…"
 
-msgid "Taxonomies"
-msgstr "طبقه‌بندی‌ها"
+#: includes/class-admin.php:112
+msgid "Stopped"
+msgstr "متوقف شد"
 
-msgid "The URL is rewritten to its final destination inside the Elementor data."
-msgstr "آدرس داخل داده‌ی المنتور به مقصد نهایی‌اش بازنویسی می‌شود."
+#: includes/class-admin.php:113
+msgid "Completed"
+msgstr "تکمیل شد"
 
-msgid "The link is removed from the Elementor widget. The button/text itself is kept (Elementor layout is not altered)."
-msgstr "لینک از ویجت المنتور حذف می‌شود. خود دکمه/متن حفظ می‌شود (چیدمان المنتور تغییری نمی‌کند)."
+#: includes/class-admin.php:114
+msgid "Stop the scan now?"
+msgstr "اسکن همین حالا متوقف شود؟"
 
-msgid "This link is on a blacklisted domain — applying removes the whole link and its anchor text."
-msgstr "این لینک روی دامنه‌ی لیست سیاه است — با اعمال، کل لینک و متن آن حذف می‌شود."
+#. translators: %d: number of selected items.
+#: includes/class-admin.php:116
+#, php-format
+msgid "Apply fixes to %d selected item(s)? A backup is kept so you can undo."
+msgstr ""
+"اصلاح %d مورد انتخاب‌شده اعمال شود؟ پشتیبان نگه داشته می‌شود و قابل "
+"بازگردانی است."
 
-msgid "Time budget per request (s)"
-msgstr "سقف زمان هر درخواست (ثانیه)"
+#: includes/class-admin.php:117
+msgid "Restore all fixed items to their original content?"
+msgstr "همه‌ی موارد برطرف‌شده به محتوای اصلی بازگردانده شوند؟"
 
-msgid "Treat these codes as broken (unwrap anchor)"
-msgstr "این کدها شکسته تلقی شوند (بازکردن لینک)"
+#: includes/class-admin.php:118
+msgid "Select at least one item first."
+msgstr "ابتدا حداقل یک مورد را انتخاب کنید."
 
-msgid "Type"
-msgstr "نوع"
+#: includes/class-admin.php:119
+msgid "Applying fixes…"
+msgstr "در حال اعمال اصلاحات…"
 
-msgid "Undo"
-msgstr "بازگردانی"
+#. translators: 1: number fixed, 2: number failed, 3: number skipped manually.
+#: includes/class-admin.php:121
+#, php-format
+msgid "Fixed %1$d · failed %2$d · manual skipped %3$d."
+msgstr "%1$d برطرف شد · %2$d ناموفق · %3$d دستی رد شد."
 
-msgid "Undo fixes"
-msgstr "بازگردانی اصلاحات"
+#. translators: %d: number of restored items.
+#: includes/class-admin.php:123
+#, php-format
+msgid "Restored %d item(s)."
+msgstr "%d مورد بازگردانده شد."
 
+#: includes/class-admin.php:124
+msgid "Building XLSX…"
+msgstr "در حال ساخت فایل XLSX…"
+
+#: includes/class-admin.php:125 includes/class-admin.php:366
+msgid "No issues found yet. Press Scan to begin."
+msgstr "هنوز مشکلی پیدا نشده. برای شروع «اسکن» را بزنید."
+
+#: includes/class-admin.php:126
+msgid "No items match this filter."
+msgstr "هیچ موردی با این فیلتر مطابقت ندارد."
+
+#: includes/class-admin.php:127 includes/class-admin.php:252
+#: includes/class-admin.php:337
+msgid "Broken"
+msgstr "شکسته"
+
+#: includes/class-admin.php:128 includes/class-admin.php:338
+msgid "Redirect"
+msgstr "ریدایرکت"
+
+#: includes/class-admin.php:129 includes/class-admin.php:254
+#: includes/class-admin.php:339
+msgid "Manual"
+msgstr "دستی"
+
+#: includes/class-admin.php:130 includes/class-admin.php:255
+#: includes/class-admin.php:340
+msgid "Blacklist"
+msgstr "لیست سیاه"
+
+#: includes/class-admin.php:131 includes/class-admin.php:256
+#: includes/class-admin.php:341
+msgid "Ignored"
+msgstr "نادیده"
+
+#: includes/class-admin.php:132 includes/class-scanner.php:1768
+msgid "Fixed"
+msgstr "برطرف شد"
+
+#: includes/class-admin.php:133
+msgid "Edit"
+msgstr "ویرایش"
+
+#: includes/class-admin.php:134
 msgid "View"
 msgstr "نمایش"
 
-msgid "When a link points to one of these domains, the whole <a> tag and its anchor text are removed. Empty by default — add your own. Elementor links are shown with a preview and the text is kept."
-msgstr "وقتی لینکی به یکی از این دامنه‌ها اشاره کند، کل تگ <a> و متن آن حذف می‌شود. پیش‌فرض خالی است — خودتان اضافه کنید. لینک‌های المنتور با پیش‌نمایش نشان داده می‌شوند و متن حفظ می‌شود."
+#: includes/class-admin.php:135 includes/class-admin.php:228
+msgid "Self-test"
+msgstr "خودآزما"
 
-msgid "Yes"
-msgstr "بله"
+#: includes/class-admin.php:136
+msgid "Preview"
+msgstr "پیش‌نمایش"
 
-msgid "ZipArchive PHP extension is not available."
-msgstr "افزونه‌ی PHP به نام ZipArchive در دسترس نیست."
+#: includes/class-admin.php:137
+msgid "Fix This"
+msgstr "برطرف کن"
 
-msgid "ZipArchive is not available on this server."
-msgstr "ZipArchive روی این سرور در دسترس نیست."
+#: includes/class-admin.php:138
+msgid "Undo"
+msgstr "واگرد"
 
-msgid "external"
-msgstr "خارجی"
-
-msgid "internal"
-msgstr "داخلی"
-
+#: includes/class-admin.php:139
 msgid "item(s) fixed — hidden from list"
 msgstr "مورد برطرف‌شده — از فهرست پنهان شد"
 
+#: includes/class-admin.php:140
+msgid "Revert just this one fix (restores the original link)."
+msgstr "فقط همین اصلاح برگردانده شود (لینک اصلی بازمی‌گردد)."
+
+#: includes/class-admin.php:141
+msgid "Revert this fix? The original link will be restored."
+msgstr "این اصلاح برگردانده شود؟ لینک اصلی بازگردانده می‌شود."
+
+#: includes/class-admin.php:142
+msgid "Fix just this one link now (a backup is kept — you can Undo)."
+msgstr "همین یک لینک را الان برطرف کن (پشتیبان نگه داشته می‌شود)."
+
+#: includes/class-admin.php:143
+msgid "Fix this one link now? A backup is kept so you can undo."
+msgstr "این لینک الان برطرف شود؟ پشتیبان نگه داشته می‌شود."
+
+#: includes/class-admin.php:144 includes/class-admin.php:375
+msgid "Preview change"
+msgstr "پیش‌نمایش تغییر"
+
+#: includes/class-admin.php:145
+msgid "Before"
+msgstr "قبل"
+
+#: includes/class-admin.php:146
+msgid "After"
+msgstr "بعد"
+
+#: includes/class-admin.php:147 includes/class-admin.php:381
+msgid "Confirm & apply this one"
+msgstr "تأیید و اعمال همین مورد"
+
+#: includes/class-admin.php:148 includes/class-admin.php:380
+msgid "Cancel"
+msgstr "انصراف"
+
+#: includes/class-admin.php:149
+msgid "Loading preview…"
+msgstr "در حال بارگذاری پیش‌نمایش…"
+
+#: includes/class-admin.php:150
+msgid "No change would be made (link may already be fixed)."
+msgstr "تغییری اعمال نمی‌شود (احتمالاً قبلاً برطرف شده است)."
+
+#: includes/class-admin.php:151
+msgid ""
+"This link is on a blacklisted domain — applying removes the whole link and "
+"its anchor text."
+msgstr ""
+"این لینک روی دامنه‌ی لیست سیاه است — با اعمال، کل لینک و متن آن حذف می‌شود."
+
+#: includes/class-admin.php:152
+msgid "Bare homepage/root redirect — recorded for reference, not rewritten."
+msgstr ""
+"ریدایرکت دامنه‌ی خالی به صفحه‌ی اصلی — فقط برای اطلاع ثبت شد و بازنویسی "
+"نمی‌شود."
+
+#: includes/class-admin.php:153
+msgid "Elementor content — preview the exact change before applying."
+msgstr "محتوای المنتور — پیش از اعمال، تغییر دقیق را پیش‌نمایش کنید."
+
+#: includes/class-admin.php:154
+msgid "Connection hiccup — retrying…"
+msgstr "اختلال اتصال — تلاش دوباره…"
+
+#: includes/class-admin.php:155
+msgid "Paused after repeated errors. Press Scan to start a fresh scan."
+msgstr "به دلیل خطاهای مکرر متوقف شد. برای یک اسکن تازه، اسکن را بزنید."
+
+#: includes/class-admin.php:156
+msgid "Settings saved."
+msgstr "تنظیمات ذخیره شد."
+
+#: includes/class-admin.php:157
+msgid "The settings could not be saved."
+msgstr "تنظیمات ذخیره نشد."
+
+#: includes/class-admin.php:158
+msgid "The server could not be reached, so nothing was saved."
+msgstr "سرور در دسترس نبود، پس چیزی ذخیره نشد."
+
+#: includes/class-admin.php:159
+msgid ""
+"Reported but not auto-fixable: the destination could not be verified, so "
+"nothing is rewritten. Open Edit and decide by hand."
+msgstr ""
+"گزارش شد اما اصلاح خودکار ندارد: مقصد این لینک تأیید نشد، پس چیزی بازنویسی "
+"نمی‌شود. با ویرایش، خودتان تصمیم بگیرید."
+
+#: includes/class-admin.php:160
+msgid ""
+"Redirect found. It is reported but not rewritten, because the Rewrite "
+"301/302 option is off in Scan settings. Turn it on and scan again to fix "
+"these in one click."
+msgstr ""
+"ریدایرکت پیدا شد. گزارش می‌شود ولی بازنویسی نمی‌شود، چون گزینه بازنویسی "
+"۳۰۱/۳۰۲ در تنظیمات اسکن خاموش است. روشنش کنید و دوباره اسکن بزنید تا با یک "
+"کلیک اصلاح شوند."
+
+#: includes/class-admin.php:161 includes/class-admin.php:225
+msgid "Refresh sitemap"
+msgstr "تازه کردن نقشه سایت"
+
+#: includes/class-admin.php:162
+msgid "Refreshing the sitemap…"
+msgstr "در حال تازه کردن نقشه سایت…"
+
+#: includes/class-admin.php:163
+msgid "Following the sitemap…"
+msgstr "در حال دنبال کردن نقشه سایت…"
+
+#: includes/class-admin.php:164
+msgid "The sitemap could not be refreshed."
+msgstr "نقشه سایت تازه نشد."
+
+#: includes/class-admin.php:165
+msgid ""
+"Found in the XML sitemap, not in page content — fix it where the URL comes "
+"from (delete or repoint the term or post, then refresh the sitemap)."
+msgstr ""
+"در نقشه سایت XML پیدا شد، نه در محتوای صفحه. آن را از سرچشمه درست کنید (ترم "
+"یا نوشته را حذف یا به مقصد تازه وصل کنید، بعد نقشه سایت را تازه کنید)."
+
+#: includes/class-admin.php:166
+msgid "internal"
+msgstr "داخلی"
+
+#: includes/class-admin.php:167
+msgid "external"
+msgstr "خارجی"
+
+#: includes/class-admin.php:204
+msgid "Plugin language"
+msgstr "زبان افزونه"
+
+#: includes/class-admin.php:212
+msgid ""
+"Repairs broken and redirected links across posts, pages and taxonomies — "
+"Elementor & WooCommerce aware."
+msgstr ""
+"لینک‌های شکسته و ریدایرکت‌شده را در نوشته‌ها، برگه‌ها و طبقه‌بندی‌ها ترمیم "
+"می‌کند — سازگار با المنتور و ووکامرس."
+
+#: includes/class-admin.php:220
+msgid "Scan"
+msgstr "اسکن"
+
+#: includes/class-admin.php:221
+msgid "Stop"
+msgstr "توقف"
+
+#: includes/class-admin.php:222
+msgid "Export XLSX"
+msgstr "خروجی XLSX"
+
+#: includes/class-admin.php:223
+msgid "Undo fixes"
+msgstr "بازگردانی اصلاحات"
+
+#: includes/class-admin.php:225
+msgid ""
+"Clears the cached sitemap, reads it back so it is rebuilt, and then checks "
+"every address it lists. Addresses that do not answer 200 are added to the "
+"list below — those are the URLs handed to search engines, and nothing in a "
+"content scan can reach them."
+msgstr ""
+"کش نقشه سایت را پاک می کند، دوباره می خواندش تا ساخته شود، و بعد هر نشانی که"
+" در آن هست را بررسی می کند. نشانی هایی که 200 برنگردانند به فهرست پایین "
+"اضافه می شوند. اینها همان نشانی هایی هستند که به موتورهای جستجو داده می شود "
+"و هیچ اسکن محتوایی به آنها نمی رسد."
+
+#: includes/class-admin.php:227
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: includes/class-admin.php:228
+msgid ""
+"Runs 24 built-in tests that check the plugin still extracts, classifies, "
+"rewrites and blanks links correctly — covering Elementor escaped URLs, "
+"Persian/Arabic filenames, embedded HTML, srcset, CSS url(), entity encoding,"
+" redirect-prefix safety, relative links, redirect classification and image-"
+"widget removal. It only reads test data in memory: your site content is "
+"never touched. Use it after any update to confirm nothing regressed; a "
+"result of 24/24 means all internal safety checks pass."
+msgstr ""
+"24 تست داخلی را اجرا می کند که بررسی می کنند افزونه هنوز لینک ها را درست "
+"استخراج، دسته بندی، بازنویسی و خالی می کند. شامل آدرس های escape شده "
+"المنتور، نام فایل های فارسی و عربی، HTML جاسازی شده، srcset، دستور url() در "
+"CSS، کدگذاری entity، ایمنی پیشوند ریدایرکت، لینک های نسبی، دسته بندی "
+"ریدایرکت و حذف ویجت تصویر. فقط داده آزمایشی را در حافظه می خواند؛ محتوای "
+"سایت شما هرگز دست نمی خورد. بعد از هر به روزرسانی آن را اجرا کنید تا مطمئن "
+"شوید چیزی خراب نشده؛ نتیجه 24 از 24 یعنی همه بررسی های ایمنی داخلی موفق بوده"
+" اند."
+
+#: includes/class-admin.php:250
 msgid "items"
 msgstr "آیتم"
 
+#: includes/class-admin.php:251
+msgid "Issues"
+msgstr "مشکلات"
+
+#: includes/class-admin.php:253
+msgid "Redirects"
+msgstr "ریدایرکت‌ها"
+
+#: includes/class-admin.php:261
+msgid "Scan settings"
+msgstr "تنظیمات اسکن"
+
+#: includes/class-admin.php:263
+msgid "Items per request"
+msgstr "تعداد آیتم در هر درخواست"
+
+#: includes/class-admin.php:265
+msgid "Lower = gentler on the server."
+msgstr "عدد کمتر = فشار کمتر روی سرور."
+
+#: includes/class-admin.php:266
+msgid "Time budget per request (s)"
+msgstr "سقف زمان هر درخواست (ثانیه)"
+
+#: includes/class-admin.php:268
+msgid "Keeps AJAX calls short to avoid 500/timeout."
+msgstr "درخواست‌ها را کوتاه نگه می‌دارد تا خطای 500/timeout پیش نیاید."
+
+#: includes/class-admin.php:269
+msgid "HTTP timeout per link (s)"
+msgstr "مهلت HTTP هر لینک (ثانیه)"
+
+#: includes/class-admin.php:271
+msgid "Delay between batches (ms)"
+msgstr "فاصله بین دسته‌ها (میلی‌ثانیه)"
+
+#: includes/class-admin.php:275
+msgid "Rewrite 301/302 to final 200 destination"
+msgstr "بازنویسی 301/302 به مقصد نهایی 200"
+
+#: includes/class-admin.php:276
+msgid ""
+"Detection always runs: redirects are reported either way. This only decides "
+"whether the link is rewritten for you."
+msgstr ""
+"شناسایی همیشه انجام می‌شود: ریدایرکت‌ها در هر حالت گزارش می‌شوند. این گزینه "
+"فقط تعیین می‌کند لینک برای شما بازنویسی بشود یا نه."
+
+#: includes/class-admin.php:278
+msgid "Re-verify 4xx with a browser user-agent (fewer false positives)"
+msgstr "بررسی دوباره‌ی خطاهای 4xx با user-agent مرورگر (خطای کاذب کمتر)"
+
+#: includes/class-admin.php:280
+msgid "Check external links only (skip links to this same site)"
+msgstr "فقط لینک‌های خارجی بررسی شوند (لینک‌های داخلی رد می‌شوند)"
+
+#: includes/class-admin.php:282
+msgid ""
+"Skip filter/query navigation links (e.g. ?product_id=, ?filter_, ?orderby=)"
+msgstr ""
+"رد شدن از لینک‌های فیلتر/کوئری (مثل ?product_id=، ?filter_، ?orderby=)"
+
+#: includes/class-admin.php:284
+msgid "Auto-ignore bare homepage redirects (e.g. site.com → site.com/home)"
+msgstr ""
+"نادیده‌گرفتن خودکار ریدایرکت دامنه‌ی خالی به صفحه‌ی اصلی (مثل site.com → "
+"site.com/home)"
+
+#: includes/class-admin.php:286
+msgid ""
+"Delete broken images (404) and their Elementor placeholder widget from the "
+"page"
+msgstr "حذف تصاویر شکسته (404) و ویجت جای‌نگه‌دار المنتورشان از صفحه"
+
+#: includes/class-admin.php:288
+msgid ""
+"Only report links that actually appear on the rendered front page (user-"
+"agent verification)"
+msgstr ""
+"فقط لینک‌هایی گزارش شوند که واقعاً در صفحه‌ی رندرشده‌ی سایت دیده می‌شوند "
+"(راستی‌آزمایی user-agent)"
+
+#: includes/class-admin.php:290
+msgid ""
+"After clearing the sitemap cache, follow the sitemap and check every address"
+" it lists"
+msgstr ""
+"بعد از پاک کردن کش نقشه سایت، نقشه را دنبال کن و هر نشانی که در آن فهرست شده"
+" را بررسی کن"
+
+#: includes/class-admin.php:292
+msgid "Treat these codes as broken (unwrap anchor)"
+msgstr "این کدها شکسته تلقی شوند (بازکردن لینک)"
+
+#: includes/class-admin.php:300
+msgid ""
+"Never touch links with these query keys (functional links: cart, wishlist, "
+"login…)"
+msgstr ""
+"به لینک‌های دارای این کلیدهای کوئری دست نزن (لینک‌های عملیاتی: سبد خرید، "
+"علاقه‌مندی، ورود…)"
+
+#: includes/class-admin.php:302
+msgid ""
+"Comma or newline separated. Protects WooCommerce and login/gated links."
+msgstr ""
+"با کاما یا خط جدید جدا کنید. لینک‌های ووکامرس و ورود را در امان نگه می‌دارد."
+
+#: includes/class-admin.php:304
+msgid "Post types"
+msgstr "پست تایپ‌ها"
+
+#: includes/class-admin.php:309
+msgid "All checked = scan everything."
+msgstr "همه انتخاب = اسکن همه‌چیز."
+
+#: includes/class-admin.php:312
+msgid "Taxonomies"
+msgstr "تاکسونومی‌ها"
+
+#: includes/class-admin.php:320
+msgid "Exclude domains (one per line)"
+msgstr "دامنه‌های مستثنا (هر خط یک دامنه)"
+
+#: includes/class-admin.php:322
+msgid "Links to these domains are never scanned or reported."
+msgstr "لینک‌های این دامنه‌ها هرگز بررسی یا گزارش نمی‌شوند."
+
+#: includes/class-admin.php:324
+msgid "Blacklist domains — remove link AND its text (one per line)"
+msgstr "دامنه‌های لیست سیاه — حذف لینک و متن آن (هر خط یک دامنه)"
+
+#: includes/class-admin.php:326
+msgid ""
+"When a link points to one of these domains, the whole <a> tag and its anchor"
+" text are removed. Empty by default — add your own. Elementor links are "
+"shown with a preview and the text is kept."
+msgstr ""
+"وقتی لینکی به یکی از این دامنه‌ها اشاره کند، کل تگ <a> و متن آن حذف می‌شود. "
+"پیش‌فرض خالی است — خودتان اضافه کنید. لینک‌های المنتور با پیش‌نمایش نشان "
+"داده می‌شوند و متن حفظ می‌شود."
+
+#: includes/class-admin.php:329
+msgid "Save settings"
+msgstr "ذخیره‌ی تنظیمات"
+
+#: includes/class-admin.php:336
+msgid "All"
+msgstr "همه"
+
+#: includes/class-admin.php:342
+msgid "External only"
+msgstr "فقط خارجی"
+
+#: includes/class-admin.php:344
+msgid "Filter by URL or source…"
+msgstr "فیلتر بر اساس آدرس یا منبع…"
+
+#: includes/class-admin.php:348
+msgid "Select All (auto-fixable)"
+msgstr "انتخاب همه (قابل اصلاح خودکار)"
+
+#: includes/class-admin.php:349
+msgid "Run Batch Fix"
+msgstr "اجرای اصلاح گروهی"
+
+#: includes/class-admin.php:350
 msgid "selected"
 msgstr "انتخاب‌شده"
 
+#: includes/class-admin.php:357 includes/class-scanner.php:1759
+msgid "Source"
+msgstr "منبع"
+
+#: includes/class-admin.php:358 includes/class-scanner.php:1763
+msgid "Anchor text"
+msgstr "متن لنگر"
+
+#: includes/class-admin.php:359
+msgid "Link"
+msgstr "لینک"
+
+#: includes/class-admin.php:360
+msgid "Redirect target"
+msgstr "مقصد ریدایرکت"
+
+#: includes/class-admin.php:361 includes/class-scanner.php:1765
+msgid "Status"
+msgstr "وضعیت"
+
+#: includes/class-admin.php:362 includes/class-scanner.php:1766
+msgid "Action"
+msgstr "اقدام"
+
+#: includes/class-ajax.php:41
+msgid "Insufficient permissions."
+msgstr "دسترسی کافی ندارید."
+
+#: includes/class-ajax.php:84
+msgid "No items selected."
+msgstr "موردی انتخاب نشده است."
+
+#: includes/class-ajax.php:141
+msgid "Item not found."
+msgstr "مورد پیدا نشد."
+
+#: includes/class-ajax.php:173
+msgid "Missing item id."
+msgstr "شناسه‌ی مورد ارسال نشده است."
+
+#: includes/class-ajax.php:206
+msgid "The report file could not be written."
+msgstr "فایل گزارش نوشته نشد."
+
+#: includes/class-reset.php:37
+msgid "Not allowed."
+msgstr "مجاز نیست."
+
+#: includes/class-reset.php:64
+msgid "Reset scan"
+msgstr "ریست اسکن"
+
+#: includes/class-reset.php:65
+msgid ""
+"Reset the scan? This clears the current scan progress and results so you can"
+" start fresh. It does NOT change your site content."
+msgstr ""
+"اسکن ریست شود؟ پیشرفت و نتایج فعلی پاک می‌شود تا از نو شروع کنید. محتوای "
+"سایت شما تغییری نمی‌کند."
+
+#: includes/class-reset.php:66
+msgid "Resetting…"
+msgstr "در حال ریست…"
+
+#: includes/class-scanner.php:1674
+msgid ""
+"The link is removed from the Elementor widget. The button/text itself is "
+"kept (Elementor layout is not altered)."
+msgstr ""
+"لینک از ویجت المنتور حذف می‌شود. خود دکمه/متن حفظ می‌شود (چیدمان المنتور "
+"تغییری نمی‌کند)."
+
+#: includes/class-scanner.php:1675
+msgid ""
+"The URL is rewritten to its final destination inside the Elementor data."
+msgstr "آدرس داخل داده‌ی المنتور به مقصد نهایی‌اش بازنویسی می‌شود."
+
+#: includes/class-scanner.php:1695
+msgid "Removes the whole link INCLUDING its anchor text."
+msgstr "کل لینک را همراه با متن آن حذف می‌کند."
+
+#: includes/class-scanner.php:1697
+msgid "Removes the link but keeps its anchor text."
+msgstr "لینک را حذف می‌کند ولی متن آن را نگه می‌دارد."
+
+#: includes/class-scanner.php:1698
+msgid "Rewrites the link to its final destination."
+msgstr "لینک را به مقصد نهایی‌اش بازنویسی می‌کند."
+
+#: includes/class-scanner.php:1701
+msgid "(link and its text removed)"
+msgstr "(لینک و متن آن حذف شد)"
+
+#: includes/class-scanner.php:1747
+msgid "ZipArchive PHP extension is not available."
+msgstr "افزونه‌ی PHP به نام ZipArchive در دسترس نیست."
+
+#: includes/class-scanner.php:1760
+msgid "Type"
+msgstr "نوع"
+
+#: includes/class-scanner.php:1761
+msgid "Field"
+msgstr "فیلد"
+
+#: includes/class-scanner.php:1762
+msgid "Scope"
+msgstr "دامنه"
+
+#: includes/class-scanner.php:1764
+msgid "Original URL"
+msgstr "آدرس اصلی"
+
+#: includes/class-scanner.php:1767
+msgid "Final URL"
+msgstr "آدرس نهایی"
+
+#: includes/class-scanner.php:1781
+msgid "Yes"
+msgstr "بله"
+
+#: includes/class-scanner.php:1781
+msgid "No"
+msgstr "خیر"
+
+#: includes/class-scanner.php:1798
+msgid "Could not create XLSX file."
+msgstr "ساخت فایل XLSX ممکن نشد."
+
+#: includes/class-sitemap-provider.php:62
+msgid "the WordPress sitemap"
+msgstr "نقشه سایت خود وردپرس"
+
+#. translators: %d: the HTTP status code the sitemap answered with.
+#: includes/class-sitemap-provider.php:156
+#, php-format
+msgid "the address answered with status %d"
+msgstr "نشانی با وضعیت %d پاسخ داد"
+
+#: includes/class-sitemap-provider.php:203
+msgid "no sitemap address could be worked out for this site"
+msgstr "برای این سایت هیچ نشانی نقشه سایتی به دست نیامد"
+
+#: includes/class-sitemap-provider.php:264 includes/class-sitemap-scan.php:101
+msgid "No sitemap was found on this site, so there is nothing to refresh."
+msgstr "روی این سایت نقشه سایتی پیدا نشد، پس چیزی برای تازه کردن نیست."
+
+#. translators: %s: the reason the sitemap could not be read, in lower case.
+#: includes/class-sitemap-provider.php:285
+#, php-format
+msgid "The cache was cleared, but the sitemap could not be read back: %s."
+msgstr "کش پاک شد، ولی نقشه سایت دوباره خوانده نشد: %s."
+
+#. translators: 1: child sitemaps rebuilt so far, 2: child sitemaps in total,
+#. 3: URLs counted so far.
+#: includes/class-sitemap-provider.php:293
+#, php-format
+msgid ""
+"%1$d of %2$d sitemaps rebuilt, %3$s URLs so far. The rest rebuild when they "
+"are next requested."
+msgstr ""
+"%1$d از %2$d نقشه سایت بازسازی شد، تا اینجا %3$s نشانی. بقیه در اولین "
+"درخواست بعدی خودشان ساخته می شوند."
+
+#. translators: 1: number of sitemaps rebuilt, 2: number of URLs they list.
+#: includes/class-sitemap-provider.php:298
+#, php-format
+msgid "%1$d sitemap rebuilt, %2$s URLs."
+msgid_plural "%1$d sitemaps rebuilt, %2$s URLs."
+msgstr[0] "%1$d نقشه سایت بازسازی شد، %2$s نشانی."
+msgstr[1] "%1$d نقشه سایت بازسازی شد، %2$s نشانی."
+
+#: includes/class-sitemap-scan.php:123
+msgid "The sitemap could not be read back, so nothing was followed."
+msgstr "نقشه سایت دوباره خوانده نشد، پس چیزی دنبال نشد."
+
+#: includes/class-sitemap-scan.php:215
+msgid "XML sitemap"
+msgstr "نقشه سایت XML"
+
+#. translators: %d: the HTTP status code the sitemap address answered with.
+#: includes/class-sitemap-scan.php:224
+#, php-format
+msgid "Listed in the sitemap but answers HTTP %d"
+msgstr "در نقشه سایت هست ولی پاسخ HTTP %d می دهد"
+
+#. translators: %s: number of sitemap addresses checked.
+#: includes/class-sitemap-scan.php:262
+#, php-format
+msgid "Sitemap refreshed. All %s addresses in it answer correctly."
+msgstr "نقشه سایت تازه شد. هر %s نشانی داخل آن درست پاسخ می دهند."
+
+#. translators: 1: number of addresses that did not answer 200, 2: number of
+#. sitemap addresses checked.
+#: includes/class-sitemap-scan.php:267
+#, php-format
+msgid ""
+"Sitemap refreshed. %1$s of %2$s addresses in it do not answer 200 and were "
+"added to the list below."
+msgstr ""
+"نقشه سایت تازه شد. %1$s نشانی از %2$s نشانی آن پاسخ 200 نمی دهند و به فهرست "
+"پایین اضافه شدند."
+
+#: megop-link-nurse.php:33
+msgid ""
+"Megop Link Nurse is already loaded by another plugin (an older Megop SEO "
+"build). Update Megop SEO so only one copy runs."
+msgstr ""
+"Megop Link Nurse از قبل توسط افزونه دیگری (نسخه قدیمی Megop SEO) بارگذاری "
+"شده است. Megop SEO را به‌روز کنید تا فقط یک نسخه اجرا شود."
+
+#: assets/js/admin.js:451
+msgid "Click to filter by this group"
+msgstr "برای فیلتر بر اساس این گروه کلیک کنید"

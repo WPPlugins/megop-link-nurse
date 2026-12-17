@@ -1,17 +1,63 @@
 (function () {
 	'use strict';
+	/* -------------------------------------------------------------------
+	 * Translation for this screen's JavaScript.
+	 *
+	 * wp-i18n is a declared dependency of this script, so wp.i18n is on the
+	 * page before this line runs. The fallbacks below exist only so that a
+	 * stripped or mis-ordered load costs the English source strings and
+	 * nothing else: a screen in English still works, a screen that throws
+	 * does not.
+	 *
+	 * megopFmt is wp.i18n.sprintf, named apart so nothing here depends on a
+	 * global called sprintf that another plugin may also want.
+	 * ------------------------------------------------------------------- */
+	var megopI18n = (typeof wp !== 'undefined' && wp && wp.i18n) ? wp.i18n : null;
+	var __ = megopI18n ? megopI18n.__ : function (s) { return s; };
+	var _x = megopI18n ? megopI18n._x : function (s) { return s; };
+	var megopFmt = megopI18n ? megopI18n.sprintf : function (f) {
+	    var a = Array.prototype.slice.call(arguments, 1);
+	    return String(f).replace(/%(\d+)\$[sd]/g, function (m, i) { return a[i - 1]; })
+	                    .replace(/%[sd]/g, function () { return a.shift(); });
+	};
+
 	var running = false, results = [], failCount = 0, filter = 'all', search = '';
 
 	function $(id){ return document.getElementById(id); }
 
+	/*
+	 * Serialise one value into the body under `key`.
+	 *
+	 * The old version handled strings and arrays and passed anything else
+	 * straight to URLSearchParams.append(), which stringifies it. An object
+	 * therefore went over the wire as the literal text "[object Object]" -
+	 * which is exactly what happened to the settings form: PHP received a
+	 * string where it expected an array, every key was missing, and
+	 * MEGOLINU_Settings::save() answered with the defaults. The form looked
+	 * like it saved and nothing was ever stored.
+	 *
+	 * Nested keys are written in PHP's own bracket notation, so settings
+	 * arrive as $_POST['settings']['batch_size'] and list fields as
+	 * $_POST['settings']['broken_codes'][].
+	 */
+	function appendParam(body, key, value){
+		if (value === null || typeof value === 'undefined') { return; }
+		if (Array.isArray(value)) {
+			value.forEach(function(item){ appendParam(body, key + '[]', item); });
+			return;
+		}
+		if (typeof value === 'object') {
+			Object.keys(value).forEach(function(k){ appendParam(body, key + '[' + k + ']', value[k]); });
+			return;
+		}
+		if (typeof value === 'boolean') { value = value ? 1 : 0; }
+		body.append(key, value);
+	}
+
 	function post(action, extra){
 		var body = new URLSearchParams();
 		body.append('action', action); body.append('nonce', MEGOLINU.nonce);
-		if (extra) Object.keys(extra).forEach(function(k){
-			var v = extra[k];
-			if (Array.isArray(v)) v.forEach(function(i){ body.append(k+'[]', i); });
-			else body.append(k, v);
-		});
+		if (extra) Object.keys(extra).forEach(function(k){ appendParam(body, k, extra[k]); });
 		return fetch(MEGOLINU.ajax, { method:'POST', credentials:'same-origin',
 			headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:body.toString() })
 			.then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
@@ -25,7 +71,19 @@
 		else if(s==='done'){b.classList.add('is-done');t=MEGOLINU.i18n.done;}
 		b.textContent=t;
 	}
-	function setMsg(t){ $('mln-msg').textContent = t||''; }
+	/*
+	 * The one line of feedback this screen has.
+	 *
+	 * `tone` paints it: 'ok' green, 'bad' red, anything else the neutral brown
+	 * it has always been. Saving used to call this with no tone and no else
+	 * branch, so a failed save said exactly what a successful one said -
+	 * nothing - and the only way to know was to reload the page.
+	 */
+	function setMsg(t, tone){
+		var el = $('mln-msg');
+		el.className = 'mln-msg' + (tone ? ' is-' + tone : '');
+		el.textContent = t || '';
+	}
 
 	function updateProgress(st){
 		var total=st.total||0, done=st.processed||0, pct= total? Math.round(done/total*100):0;
@@ -76,7 +134,11 @@
 			var tr=document.createElement('tr');
 			if(r.fixed) tr.className='mln-row-fixed';
 			var isElem = r.field==='elementor_data';
-			var fixableAction = (r.action==='broken'||r.action==='redirect'||r.action==='blacklist');
+			// A sitemap finding has no page content behind it: the URL is listed
+			// in an XML file the plugin does not own, so there is nothing here to
+			// rewrite. It is reported, and fixed at the source.
+			var isSitemap = (r.source_kind==='sitemap');
+			var fixableAction = (r.action==='broken'||r.action==='redirect'||r.action==='blacklist') && !isSitemap;
 			// Only blacklist removals (which delete the link AND its anchor text) stay
 			// behind a preview. Elementor redirects/broken are treated like any other row.
 			var previewable = fixableAction && r.action==='blacklist';
@@ -88,21 +150,26 @@
 			}
 			else if(checkboxFixable){ check = '<input type="checkbox" class="mln-row-check" value="'+esc(r.id)+'" />'; }
 			else if(previewable){ check = '<button type="button" class="mln-btn-preview" data-id="'+esc(r.id)+'">'+esc(MEGOLINU.i18n.preview)+'</button>'; }
-			else { check = '<span class="mln-lock" title="'+esc(r.action==='ignore'?MEGOLINU.i18n.ignoreHint:MEGOLINU.i18n.manualHint)+'">—</span>'; }
+			else {
+				var lockHint = isSitemap ? MEGOLINU.i18n.sitemapHint
+					: (r.action==='ignore' ? MEGOLINU.i18n.ignoreHint
+					: (r.fix_hint==='rewrite_off' ? (MEGOLINU.i18n.rewriteOffHint||MEGOLINU.i18n.manualHint) : MEGOLINU.i18n.manualHint));
+				check = '<span class="mln-lock" title="'+esc(lockHint)+'">—</span>';
+			}
 			// Direct single-link fix, available on every fixable, not-yet-fixed row
 			// (including Elementor). Backend keeps a backup so it stays undoable.
 			if(!r.fixed && fixableAction){ check += '<button type="button" class="mln-btn-fixthis" data-id="'+esc(r.id)+'" title="'+esc(MEGOLINU.i18n.fixThisHint||'')+'">'+esc(MEGOLINU.i18n.fixThis)+'</button>'; }
 			var scope = '<span class="mln-scope mln-scope-'+esc(r.scope)+'">'+esc(r.scope==='internal'?MEGOLINU.i18n.internal:MEGOLINU.i18n.external)+'</span>';
 			var field = r.field==='elementor_data' ? '<span class="mln-field-tag">Elementor</span>' : '';
-			var fin = (r.action==='redirect'&&r.final_url) ? '<span class="mln-final">&rarr; '+esc(r.final_url)+'</span>' : '';
+			var fin = r.final_url ? '<span class="mln-final">&rarr; '+esc(r.final_url)+'</span>' : '';
 			var edit = r.edit_link ? '<a class="mln-src-meta mln-edit" href="'+esc(r.edit_link)+'" target="_blank" rel="noopener">'+esc(MEGOLINU.i18n.edit)+'</a>' : '';
-			var view = (r.source_type && String(r.source_type).indexOf('term:')===0) ? '' : '<a class="mln-src-meta mln-view" href="/?p='+esc(r.source_id)+'" target="_blank" rel="noopener">'+esc(MEGOLINU.i18n.view||'View')+'</a>';
+			var view = (isSitemap || (r.source_type && String(r.source_type).indexOf('term:')===0)) ? '' : '<a class="mln-src-meta mln-view" href="/?p='+esc(r.source_id)+'" target="_blank" rel="noopener">'+esc(MEGOLINU.i18n.view||'View')+'</a>';
 			tr.innerHTML =
 				'<td class="mln-col-check"><div class="mln-cell-actions">'+check+'</div></td>'+
-				'<td><div class="mln-src-name">'+esc(r.source_label)+'</div><span class="mln-src-meta">'+esc(r.source_type)+' · #'+esc(r.source_id)+'</span> '+field+' '+edit+' '+view+'</td>'+
+				'<td><div class="mln-src-name">'+esc(r.source_label)+'</div><span class="mln-src-meta">'+esc(r.source_type)+(isSitemap?'':' · #'+esc(r.source_id))+'</span> '+field+' '+edit+' '+view+'</td>'+
 				'<td class="mln-col-anchor">'+(r.anchor?'<span class="mln-anchor">'+esc(r.anchor)+'</span>':'<span class="mln-anchor-empty">—</span>')+'</td>'+
 				'<td><a class="mln-url" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.url)+'</a> '+scope+'</td>'+
-				'<td class="mln-col-target">'+((r.action==='redirect'&&r.final_url)?(String(r.final_url).indexOf('http')===0?'<a class="mln-target" href="'+esc(r.final_url)+'" target="_blank" rel="noopener">'+esc(r.final_url)+'</a>':'<span class="mln-target">'+esc(r.final_url)+'</span>'):'<span class="mln-anchor-empty">—</span>')+'</td>'+
+				'<td class="mln-col-target">'+(r.final_url?(String(r.final_url).indexOf('http')===0?'<a class="mln-target" href="'+esc(r.final_url)+'" target="_blank" rel="noopener">'+esc(r.final_url)+'</a>':'<span class="mln-target">'+esc(r.final_url)+'</span>'):'<span class="mln-anchor-empty">—</span>')+'</td>'+
 				'<td class="mln-col-status"><span class="mln-code '+codeClass(r.status_code)+'">'+esc(r.status_code)+'</span></td>'+
 				'<td class="mln-col-action">'+tag(r.action)+'</td>';
 			tb.appendChild(tr);
@@ -286,17 +353,82 @@
 			ignore_homepage_redirects:$('set-ignore_homepage_redirects').checked?1:0,
 			remove_broken_images:$('set-remove_broken_images')?($('set-remove_broken_images').checked?1:0):0,
 			verify_front:$('set-verify_front')?($('set-verify_front').checked?1:0):1,
+			sitemap_follow:$('set-sitemap_follow')?($('set-sitemap_follow').checked?1:0):1,
 			broken_codes:vals('.set-broken_codes'), post_types:vals('.set-post_types'), taxonomies:vals('.set-taxonomies'),
 			action_keys:$('set-action_keys').value, exclude_domains:$('set-exclude_domains').value,
 			blacklist_domains:$('set-blacklist_domains').value
 		};
 	}
+	/*
+	 * Refresh sitemap.
+	 *
+	 * One press, two phases. `start` clears the cached sitemap and reads the
+	 * index back; `step` walks the addresses it lists and is polled until it
+	 * says done, because a few hundred HTTP checks never fit in one request.
+	 * The button stays disabled for the whole run so a second press cannot
+	 * start a parallel walk over the same list.
+	 */
+	function onSitemap(){
+		var btn = $('mln-sitemap');
+		if (!btn || btn.disabled) { return; }
+		btn.disabled = true;
+		setMsg(MEGOLINU.i18n.sitemapBusy);
+
+		function finish(msg){
+			btn.disabled = false;
+			setMsg(msg || MEGOLINU.i18n.sitemapFail);
+		}
+
+		function drain(res){
+			if (!res || !res.success) { finish(); return; }
+			absorb(res.data);
+			var sm = res.data.sitemap || {};
+			if (sm.status === 'done') { finish(sm.message); return; }
+			if (sm.total) {
+				setMsg(MEGOLINU.i18n.sitemapFollow + ' ' + sm.checked + ' / ' + sm.total);
+			} else {
+				setMsg(MEGOLINU.i18n.sitemapFollow);
+			}
+			post('megolinu_sitemap', {op:'step'}).then(drain).catch(function(){ finish(); });
+		}
+
+		post('megolinu_sitemap', {op:'start'}).then(drain).catch(function(){ finish(); });
+	}
+
 	function onSaveSettings(){
 		$('mln-save-settings').disabled=true;
+		setMsg('');
 		post('megolinu_save_settings', {settings:collectSettings()}).then(function(res){
 			$('mln-save-settings').disabled=false;
-			if(res&&res.success){ MEGOLINU.settings=res.data.settings; setMsg(MEGOLINU.i18n.savedSet); }
+			if(res&&res.success&&res.data&&res.data.settings){
+				// Repaint the form from what the server actually stored, not
+				// from what was typed. If a value was clamped or rejected, the
+				// field shows the stored one and the green tick is telling the
+				// truth about what is on disk.
+				MEGOLINU.settings = res.data.settings;
+				applySettings(res.data.settings);
+				setMsg(MEGOLINU.i18n.savedSet, 'ok');
+			} else {
+				setMsg((res&&res.data&&res.data.message) || MEGOLINU.i18n.saveFailed, 'bad');
+			}
+		}).catch(function(){
+			$('mln-save-settings').disabled=false;
+			setMsg(MEGOLINU.i18n.saveOffline, 'bad');
 		});
+	}
+
+	/* Write stored settings back into the form controls. */
+	function applySettings(s){
+		function num(id){ if($(id)&&typeof s[id.replace('set-','')]!=='undefined'){ $(id).value = s[id.replace('set-','')]; } }
+		function chk(id){ var k=id.replace('set-',''); if($(id)&&typeof s[k]!=='undefined'){ $(id).checked = !!Number(s[k]); } }
+		['set-batch_size','set-time_budget','set-http_timeout','set-poll_delay'].forEach(num);
+		['set-follow_redirects','set-verify_404','set-skip_internal','set-skip_query_urls',
+		 'set-ignore_homepage_redirects','set-remove_broken_images','set-verify_front','set-sitemap_follow'].forEach(chk);
+		if($('set-action_keys')&&s.action_keys){ $('set-action_keys').value = Array.isArray(s.action_keys)? s.action_keys.join('\n') : s.action_keys; }
+		if($('set-exclude_domains')&&typeof s.exclude_domains!=='undefined'){ $('set-exclude_domains').value = s.exclude_domains; }
+		if($('set-blacklist_domains')&&typeof s.blacklist_domains!=='undefined'){ $('set-blacklist_domains').value = s.blacklist_domains; }
+		var codes = (s.broken_codes||[]).map(String);
+		Array.prototype.forEach.call(document.querySelectorAll('.set-broken_codes'), function(c){ c.checked = codes.indexOf(String(c.value))!==-1; });
 	}
 	function toggleSettings(){ var p=$('mln-settings'); p.hidden=!p.hidden; }
 
@@ -316,7 +448,7 @@
 			var strong=$(id); if(!strong) return;
 			var chip=strong.closest('.mln-chip'); if(!chip) return;
 			chip.style.cursor='pointer';
-			chip.title='برای فیلتر این دسته کلیک کنید';
+			chip.title = __('Click to filter by this group', 'megop-link-nurse');
 			chip.addEventListener('click', function(){
 				setFilter(CHIP_FILTER[id]);
 				var tbl=document.querySelector('.mln-table');
@@ -347,9 +479,10 @@
 		$('mln-selftest').addEventListener('click', onSelftest);
 		var langBox=document.getElementById('mln-lang');
 		if(langBox){ langBox.addEventListener('click', function(e){
-			var b=e.target.closest('button'); if(!b) return;
+			var b=e.target.closest('button'); if(!b||b.classList.contains('is-active')) return;
 			post('megolinu_set_lang',{lang:b.getAttribute('data-lang')}).then(function(){ location.reload(); }).catch(function(){ location.reload(); });
 		}); }
+		if($('mln-sitemap')) $('mln-sitemap').addEventListener('click', onSitemap);
 		$('mln-toggle-settings').addEventListener('click', toggleSettings);
 		$('mln-save-settings').addEventListener('click', onSaveSettings);
 		$('mln-filters').addEventListener('click', onFilter);

@@ -44,6 +44,7 @@ class MEGOLINU_Reset {
 		delete_option( defined( 'MEGOLINU_STATE_OPTION' ) ? MEGOLINU_STATE_OPTION : 'megolinu_scan_state' );
 		delete_option( defined( 'MEGOLINU_RESULTS_OPTION' ) ? MEGOLINU_RESULTS_OPTION : 'megolinu_scan_results' );
 		delete_transient( defined( 'MEGOLINU_STOP_TRANSIENT' ) ? MEGOLINU_STOP_TRANSIENT : 'megolinu_scan_stop_flag' );
+		delete_option( 'megolinu_sitemap_state' );
 
 		wp_send_json_success( array( 'reset' => true ) );
 	}

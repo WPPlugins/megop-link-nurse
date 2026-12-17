@@ -61,6 +61,11 @@
 .mln-btn-export{background:linear-gradient(180deg,var(--mln-gold),#d68f2d);color:#3a2410;}
 .mln-btn-fix{background:linear-gradient(180deg,var(--mln-maroon),var(--mln-maroon-d));}
 .mln-btn-undo{background:linear-gradient(180deg,#7c8794,#626d7a);}
+/* Refresh sitemap: the one green control on an orange toolbar, because it is
+   the one that reaches outside the site - it tells search engines what
+   changed, while everything else here only reads or edits content. */
+.mln-btn-sitemap{background:linear-gradient(180deg,#1ea45b,#12854a);}
+.mln-btn-sitemap:hover:not(:disabled){background:linear-gradient(180deg,#24b768,#12854a);}
 .mln-btn-ghost{background:#fff;color:var(--mln-orange-d);border:1.5px solid var(--mln-orange);box-shadow:none;}
 .mln-btn-ghost:hover:not(:disabled){background:var(--mln-soft-2);box-shadow:0 6px 16px rgba(220,102,30,.18);}
 .mln-dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.95;
@@ -80,6 +85,11 @@
 @keyframes mlnpulse{0%,100%{box-shadow:0 0 0 0 rgba(228,160,57,.5)}50%{box-shadow:0 0 0 6px rgba(228,160,57,0)}}
 @keyframes mlnblink{0%,100%{opacity:1}50%{opacity:.3}}
 .mln-msg{font-size:13px;color:#8a6a58;}
+/* Saving has to look different from not saving. The neutral brown above says
+   "here is some text"; these two say whether the thing you pressed worked. */
+.mln-msg.is-ok{color:#12854a;font-weight:700;}
+.mln-msg.is-ok::before{content:"\2713 ";}
+.mln-msg.is-bad{color:#a3161f;font-weight:700;}
 
 /* ---------- Progress ---------- */
 .mln-progress{height:14px;background:#f1e7df;border-radius:10px;overflow:hidden;
@@ -231,6 +241,7 @@
 .mln-field-inline input[type=checkbox]:checked{background:linear-gradient(180deg,var(--mln-orange),var(--mln-orange-d));}
 .mln-field-inline input[type=checkbox]:checked::after{inset-inline-start:21px;}
 .mln-field-inline span{flex:1;}
+.mln-field-inline span em{display:block;margin-top:3px;}
 .mln-field-wide{grid-column:1 / -1;}
 fieldset.mln-field{border:1px solid var(--mln-line);border-radius:12px;padding:14px 16px;margin:0;
 	background:var(--mln-canvas);}

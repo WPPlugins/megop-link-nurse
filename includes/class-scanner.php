@@ -12,6 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class MEGOLINU_Scanner {
 
+	/**
+	 * Folder under uploads/ that generated XLSX reports are written to.
+	 *
+	 * A constant because three places need it and they used to disagree: the
+	 * writer put the file in one uploads/ folder, while the AJAX layer handed the
+	 * browser a URL under uploads/megop-link-nurse/. Every export ended in a 404
+	 * on a file that had in fact been written correctly, one folder away.
+	 */
+	const EXPORT_DIR = 'megop-link-nurse';
+
 	const BACKUP_META = '_mln_backup';
 
 	public static function default_state() {
@@ -263,6 +273,11 @@ class MEGOLINU_Scanner {
 			$label       = get_the_title( $post ) ? get_the_title( $post ) : ( '#' . $post->ID );
 			$edit        = get_edit_post_link( $post->ID, 'raw' );
 			$source_type = $post->post_type;
+			// Base for resolving relative hrefs stored in this item's content.
+			$base_url    = get_permalink( $post );
+			if ( ! $base_url ) {
+				$base_url = home_url( '/' );
+			}
 
 			$fields['post_content'] = (string) $post->post_content;
 
@@ -297,6 +312,8 @@ class MEGOLINU_Scanner {
 			$edit                      = get_edit_term_link( $term->term_id, $term->taxonomy );
 			$source_type               = 'term:' . $term->taxonomy;
 			$fields['term_description'] = (string) $term->description;
+			$tl                        = get_term_link( $term );
+			$base_url                  = ( $tl && ! is_wp_error( $tl ) ) ? $tl : home_url( '/' );
 		}
 
 		$seen = array(); // url|field dedupe within an item.
@@ -305,15 +322,19 @@ class MEGOLINU_Scanner {
 			if ( '' === $text ) {
 				continue;
 			}
-			$links = self::extract_links( $text, $settings, $field );
-			foreach ( $links as $url ) {
-				$key = $field . '|' . $url;
+			// absolute URL => the exact string stored in the content. Both are needed:
+			// the absolute one to check and classify, the stored one to find and
+			// rewrite. Before 8.0.2 only absolute hrefs survived extraction at all,
+			// so every internal link written as /path/ was invisible to the scanner.
+			$links = self::extract_links_map( $text, $settings, $field, $base_url );
+			foreach ( $links as $url => $raw ) {
+				$key = $field . '|' . $raw;
 				if ( isset( $seen[ $key ] ) ) {
 					continue;
 				}
 				$seen[ $key ] = 1;
 
-				$anchor = self::anchor_for( $text, $url, $field );
+				$anchor = self::anchor_for( $text, $raw, $field );
 
 				// Functional / action links: never touch.
 				if ( self::is_functional_link( $url, $settings ) ) {
@@ -340,7 +361,7 @@ class MEGOLINU_Scanner {
 					$state['links_blacklist']++;
 					$state['links_found']++;
 					$rows[] = array(
-						'id'           => md5( $item['type'] . '|' . $item['id'] . '|' . $field . '|' . $url ),
+						'id'           => md5( $item['type'] . '|' . $item['id'] . '|' . $field . '|' . $raw ),
 						'source_type'  => $source_type,
 						'source_id'    => (int) $item['id'],
 						'source_kind'  => $item['type'],
@@ -348,6 +369,7 @@ class MEGOLINU_Scanner {
 						'field'        => $field,
 						'edit_link'    => $edit ? $edit : '',
 						'url'          => $url,
+						'raw_url'      => $raw,
 					'anchor'       => $anchor,
 						'status_code'  => 0,
 						'final_url'    => '',
@@ -375,7 +397,7 @@ class MEGOLINU_Scanner {
 				if ( 'ignore' === $verdict['action'] ) {
 					$state['links_ignored']++;
 					$rows[] = array(
-						'id'           => md5( $item['type'] . '|' . $item['id'] . '|' . $field . '|' . $url ),
+						'id'           => md5( $item['type'] . '|' . $item['id'] . '|' . $field . '|' . $raw ),
 						'source_type'  => $source_type,
 						'source_id'    => (int) $item['id'],
 						'source_kind'  => $item['type'],
@@ -383,6 +405,7 @@ class MEGOLINU_Scanner {
 						'field'        => $field,
 						'edit_link'    => $edit ? $edit : '',
 						'url'          => $url,
+						'raw_url'      => $raw,
 					'anchor'       => $anchor,
 						'status_code'  => (int) $status['code'],
 						'final_url'    => $verdict['final_url'],
@@ -413,7 +436,7 @@ class MEGOLINU_Scanner {
 				$state['links_found']++;
 
 				$rows[] = array(
-					'id'           => md5( $item['type'] . '|' . $item['id'] . '|' . $field . '|' . $url ),
+					'id'           => md5( $item['type'] . '|' . $item['id'] . '|' . $field . '|' . $raw ),
 					'source_type'  => $source_type,
 					'source_id'    => (int) $item['id'],
 					'source_kind'  => $item['type'],
@@ -421,9 +444,11 @@ class MEGOLINU_Scanner {
 					'field'        => $field,
 					'edit_link'    => $edit ? $edit : '',
 					'url'          => $url,
+					'raw_url'      => $raw,
 					'anchor'       => $anchor,
 					'status_code'  => (int) $status['code'],
-					'final_url'    => 'redirect' === $action ? $verdict['final_url'] : '',
+					'final_url'    => isset( $verdict['final_url'] ) ? $verdict['final_url'] : '',
+					'fix_hint'     => isset( $verdict['fix_hint'] ) ? $verdict['fix_hint'] : '',
 					'action'       => $action,
 					'reason'       => $verdict['reason'],
 					'scope'        => $verdict['scope'], // internal|external.
@@ -471,8 +496,29 @@ class MEGOLINU_Scanner {
 		if ( '' === trim( $hay ) || false !== stripos( $hay, 'not a robot' ) ) {
 			return true; // fetch failed or challenged: never hide real issues silently.
 		}
-		foreach ( array_unique( array( $url, str_replace( '&', '&amp;', $url ), esc_url( $url ), rawurldecode( $url ) ) ) as $n ) {
+		$forms = array(
+			$url,
+			str_replace( '&', '&amp;', $url ),
+			str_replace( '&', '&#038;', $url ),
+			esc_url( $url ),
+			rawurldecode( $url ),
+		);
+		foreach ( array_unique( $forms ) as $n ) {
 			if ( '' !== $n && false !== strpos( $hay, $n ) ) { return true; }
+		}
+		// Last resort: match on path + query alone, so a link the theme prints with
+		// a different scheme, with or without www., protocol-relative, or as a
+		// host-relative href is still recognised. This check exists to avoid hiding
+		// real findings, so it deliberately errs towards keeping the row.
+		$pr   = wp_parse_url( $url );
+		$path = isset( $pr['path'] ) ? $pr['path'] : '';
+		if ( isset( $pr['query'] ) && '' !== $pr['query'] ) {
+			$path .= '?' . $pr['query'];
+		}
+		if ( strlen( $path ) > 1 ) {
+			foreach ( array_unique( array( $path, rawurldecode( $path ) ) ) as $n ) {
+				if ( false !== strpos( $hay, $n ) ) { return true; }
+			}
 		}
 		return false;
 	}
@@ -512,7 +558,26 @@ class MEGOLINU_Scanner {
 		return $anchor;
 	}
 
-	public static function extract_links( $content, $settings = null, $field = 'post_content' ) {
+	/**
+	 * Absolute URLs found in a piece of content.
+	 *
+	 * Thin wrapper over extract_links_map() so older callers keep working.
+	 */
+	public static function extract_links( $content, $settings = null, $field = 'post_content', $base = '' ) {
+		return array_keys( self::extract_links_map( $content, $settings, $field, $base ) );
+	}
+
+	/**
+	 * Map of absolute URL => the exact string stored in the content.
+	 *
+	 * Both halves matter. The absolute form is what gets an HTTP check and a
+	 * verdict; the stored form is what a repair has to find and replace. A link
+	 * written as /product/x/ has to be checked as https://site/product/x/ and
+	 * rewritten as /product/x/, and until 8.0.2 the extractor simply dropped
+	 * everything that did not already start with http, which on a normal
+	 * WordPress site is most of the internal links on the page.
+	 */
+	public static function extract_links_map( $content, $settings = null, $field = 'post_content', $base = '' ) {
 		if ( null === $settings ) {
 			$settings = MEGOLINU_Settings::get();
 		}
@@ -573,10 +638,11 @@ class MEGOLINU_Scanner {
 		$out      = array();
 
 		foreach ( $urls as $href ) {
-			if ( ! preg_match( '#^https?://#i', $href ) ) {
+			$abs = self::absolutise( $href, $base );
+			if ( '' === $abs ) {
 				continue;
 			}
-			$host = strtolower( (string) wp_parse_url( $href, PHP_URL_HOST ) );
+			$host = strtolower( (string) wp_parse_url( $abs, PHP_URL_HOST ) );
 			if ( ! empty( $settings['skip_internal'] ) && $home && $host === $home ) {
 				continue;
 			}
@@ -587,11 +653,43 @@ class MEGOLINU_Scanner {
 					break;
 				}
 			}
-			if ( ! $skip ) {
-				$out[ $href ] = $href;
+			if ( ! $skip && ! isset( $out[ $abs ] ) ) {
+				$out[ $abs ] = $href;
 			}
 		}
-		return array_values( $out );
+		return $out;
+	}
+
+	/**
+	 * Resolve one stored href to an absolute http(s) URL, or '' when it is not
+	 * a checkable link at all.
+	 *
+	 * Dropped on purpose: in-page fragments, and every non-http scheme
+	 * (mailto:, tel:, javascript:, data:) - none of them has a status code.
+	 * Everything else - //host/path, /path, path, ?query - is resolved against
+	 * the page the content belongs to, exactly as a browser resolves it.
+	 */
+	protected static function absolutise( $href, $base = '' ) {
+		$href = trim( (string) $href );
+		if ( '' === $href ) {
+			return '';
+		}
+		if ( preg_match( '#^https?://#i', $href ) ) {
+			return $href;
+		}
+		if ( '#' === $href[0] ) {
+			return '';
+		}
+		// A scheme other than http(s). Note that //host/path has no scheme and
+		// falls through to the resolver below, which is what a browser does.
+		if ( 0 !== strpos( $href, '//' ) && preg_match( '#^[a-z][a-z0-9+.\-]*:#i', $href ) ) {
+			return '';
+		}
+		if ( '' === $base ) {
+			$base = home_url( '/' );
+		}
+		$abs = self::abs_url( $href, $base );
+		return preg_match( '#^https?://#i', (string) $abs ) ? $abs : '';
 	}
 
 	/**
@@ -705,38 +803,73 @@ class MEGOLINU_Scanner {
 			return array( 'action' => 'broken', 'final_url' => '', 'reason' => 'HTTP ' . $code, 'scope' => $scope );
 		}
 
-		// Redirect handling.
-		if ( ! empty( $settings['follow_redirects'] ) && ! empty( $status['final_url'] ) && $status['final_url'] !== $url && 200 === (int) $status['final_code'] ) {
-			$final = $status['final_url'];
+		// ------------------------------ Redirects ------------------------------
+		// A 3xx is ALWAYS a finding. Whether the plugin is allowed to rewrite the
+		// link is a separate question, answered by $settings['follow_redirects']
+		// further down; it must never decide whether the link is seen at all.
+		if ( in_array( $code, array( 301, 302, 303, 307, 308 ), true ) ) {
+			$final = isset( $status['final_url'] ) ? (string) $status['final_url'] : '';
+			$fcode = isset( $status['final_code'] ) ? (int) $status['final_code'] : 0;
 
-			// Auth gate: final is a login page whose redirect_to points back to the original.
-			$fq = wp_parse_url( $final, PHP_URL_QUERY );
-			if ( $fq ) {
-				parse_str( $fq, $fargs );
-				if ( isset( $fargs['redirect_to'] ) ) {
-					$rt = rawurldecode( $fargs['redirect_to'] );
-					if ( self::same_target( $rt, $url ) ) {
-						return $ok; // The link is fine, just login-gated.
+			if ( '' !== $final ) {
+				// Auth gate: final is a login page whose redirect_to points back to the original.
+				$fq = wp_parse_url( $final, PHP_URL_QUERY );
+				if ( $fq ) {
+					parse_str( $fq, $fargs );
+					if ( isset( $fargs['redirect_to'] ) ) {
+						$rt = rawurldecode( $fargs['redirect_to'] );
+						if ( self::same_target( $rt, $url ) ) {
+							return $ok; // The link is fine, just login-gated.
+						}
+					}
+				}
+				$fpath = strtolower( (string) wp_parse_url( $final, PHP_URL_PATH ) );
+				if ( strpos( $fpath, '/auth' ) !== false || strpos( $fpath, 'wp-login' ) !== false || strpos( $fpath, '/login' ) !== false ) {
+					return $ok; // Redirects to a login page = gated, not a stale link.
+				}
+
+				// Homepage/root redirect: the original link is just a bare domain that
+				// canonicalises to the site's default homepage (e.g. aparat.com -> aparat.com/home).
+				// Rewriting these gives no benefit and risks touching layout, so we ignore them.
+				if ( ! empty( $settings['ignore_homepage_redirects'] ) ) {
+					$opath = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+					$fhost = strtolower( (string) wp_parse_url( $final, PHP_URL_HOST ) );
+					if ( '' === $opath && $fhost === $host ) {
+						return array( 'action' => 'ignore', 'final_url' => $final, 'reason' => 'Homepage/root redirect', 'scope' => $scope );
 					}
 				}
 			}
-			$fpath = strtolower( (string) wp_parse_url( $final, PHP_URL_PATH ) );
-			if ( strpos( $fpath, '/auth' ) !== false || strpos( $fpath, 'wp-login' ) !== false || strpos( $fpath, '/login' ) !== false ) {
-				return $ok; // Redirects to a login page = gated, not a stale link.
+
+			// Dead end: the hop lands on an error page. That is a broken link
+			// wearing a 301, and it used to be reported as healthy because the
+			// branch demanded final_code === 200 before it would say anything.
+			if ( $fcode >= 400 ) {
+				return array( 'action' => 'broken', 'final_url' => $final, 'reason' => 'HTTP ' . $code . ' → ' . $fcode, 'scope' => $scope );
 			}
 
-			// Homepage/root redirect: the original link is just a bare domain that
-			// canonicalises to the site's default homepage (e.g. aparat.com -> aparat.com/home).
-			// Rewriting these gives no benefit and risks touching layout, so we ignore them.
-			if ( ! empty( $settings['ignore_homepage_redirects'] ) ) {
-				$opath = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
-				$fhost = strtolower( (string) wp_parse_url( $final, PHP_URL_HOST ) );
-				if ( '' === $opath && $fhost === $host ) {
-					return array( 'action' => 'ignore', 'final_url' => $final, 'reason' => 'Homepage/root redirect', 'scope' => $scope );
-				}
+			// Target not established: empty, self-referential, still redirecting
+			// after ten hops, or the follow request itself failed. Reported so the
+			// editor can see it, locked so nothing is rewritten blind.
+			if ( '' === $final || $final === $url || 0 === $fcode || ( $fcode >= 300 && $fcode < 400 ) ) {
+				$why = ( $fcode >= 300 && $fcode < 400 ) ? 'redirect chain unresolved' : 'target unverified';
+				return array( 'action' => 'manual', 'final_url' => $final, 'reason' => 'HTTP ' . $code . ' (' . $why . ')', 'scope' => $scope );
 			}
 
-			return array( 'action' => 'redirect', 'final_url' => $final, 'reason' => 'HTTP ' . $code . ' → 200', 'scope' => $scope );
+			// Resolved to a live destination. Auto-fixable only when rewriting is on.
+			// fix_hint tells the table why the row is locked, so the editor is sent
+			// to the one checkbox that unlocks it instead of guessing.
+			if ( empty( $settings['follow_redirects'] ) ) {
+				return array( 'action' => 'manual', 'final_url' => $final, 'reason' => 'HTTP ' . $code . ' → ' . $fcode . ' (rewrite disabled)', 'scope' => $scope, 'fix_hint' => 'rewrite_off' );
+			}
+
+			return array( 'action' => 'redirect', 'final_url' => $final, 'reason' => 'HTTP ' . $code . ' → ' . $fcode, 'scope' => $scope );
+		}
+
+		// Non-3xx status that still carries a different destination (a proxy or a
+		// meta/JS hop resolved elsewhere). Left behind the rewrite switch because
+		// there is no redirect status to report on its own.
+		if ( ! empty( $settings['follow_redirects'] ) && ! empty( $status['final_url'] ) && $status['final_url'] !== $url && 200 === (int) $status['final_code'] ) {
+			return array( 'action' => 'redirect', 'final_url' => $status['final_url'], 'reason' => 'HTTP ' . $code . ' → 200', 'scope' => $scope );
 		}
 
 		return $ok;
@@ -954,10 +1087,20 @@ class MEGOLINU_Scanner {
 
 		$final_url  = '';
 		$final_code = $code;
-		if ( ! empty( $settings['follow_redirects'] ) && in_array( $code, array( 301, 302, 303, 307, 308 ), true ) ) {
+		if ( in_array( $code, array( 301, 302, 303, 307, 308 ), true ) ) {
+			// Resolving where a redirect ends is DETECTION, and detection is not
+			// optional. This block used to sit behind $settings['follow_redirects'],
+			// a switch whose own label reads "Rewrite 301/302 to final 200
+			// destination" - a repair switch. With it off, final_url stayed empty,
+			// classify() had nothing to judge, and every 3xx link on the site was
+			// reported as healthy. The chain is now always followed; the setting
+			// only decides whether the link is rewritten afterwards.
 			$first_loc = wp_remote_retrieve_header( $resp, 'location' );
-			$fargs     = array_merge( $base, array( 'redirection' => 10 ) );
-			$follow    = wp_remote_head( $url, $fargs );
+			if ( is_array( $first_loc ) ) {
+				$first_loc = end( $first_loc );
+			}
+			$fargs  = array_merge( $base, array( 'redirection' => 10 ) );
+			$follow = wp_remote_head( $url, $fargs );
 			if ( is_wp_error( $follow ) || (int) wp_remote_retrieve_response_code( $follow ) >= 400 ) {
 				$follow = wp_remote_get( $url, $fargs );
 			}
@@ -965,13 +1108,16 @@ class MEGOLINU_Scanner {
 				$final_code = (int) wp_remote_retrieve_response_code( $follow );
 				$final_url  = self::resolve_final_url( $follow, $url );
 			}
-			// Following can fail on some servers / non-ASCII URLs. In that case
-			// fall back to the Location header we already captured, so the link
-			// is still reported with its target instead of being lost.
+			// Following can fail on some servers / non-ASCII URLs. Fall back to the
+			// Location header we already hold so the link is still reported with a
+			// target instead of being lost. The old code also forced final_code to
+			// 200 here, which turned every unverifiable hop into a "healthy
+			// redirect"; an unreached destination is now left as 0 = unverified and
+			// classify() reports the row as manual rather than inventing a 200.
 			if ( ( '' === $final_url || $final_url === $url ) && $first_loc ) {
-				$final_url = $first_loc;
-				if ( is_wp_error( $follow ) || $final_code >= 300 ) {
-					$final_code = 200;
+				$final_url = self::abs_url( $first_loc, $url );
+				if ( is_wp_error( $follow ) ) {
+					$final_code = 0;
 				}
 			}
 		}
@@ -994,8 +1140,17 @@ class MEGOLINU_Scanner {
 		$loc = wp_remote_retrieve_header( $resp, 'location' );
 		if ( is_array( $loc ) ) { $loc = end( $loc ); }
 		if ( ! $loc ) { return $fallback; }
-		// Resolve relative Location headers against the requested URL, so we never
-		// store a relative path as the redirect target.
+		return self::abs_url( $loc, $fallback );
+	}
+
+	/**
+	 * Turn a possibly relative Location header into an absolute URL, resolved
+	 * against the URL that produced it. Shared by the follow path and by the
+	 * single-hop fallback, so a redirect target is never stored as a bare path.
+	 */
+	protected static function abs_url( $loc, $fallback ) {
+		$loc = trim( (string) $loc );
+		if ( '' === $loc ) { return $fallback; }
 		if ( 0 === strpos( $loc, '//' ) ) {
 			$scheme = wp_parse_url( $fallback, PHP_URL_SCHEME );
 			$loc    = ( $scheme ? $scheme : 'https' ) . ':' . $loc;
@@ -1032,7 +1187,7 @@ class MEGOLINU_Scanner {
 				return false;
 			}
 			self::backup_once( $row['source_id'], 'term_description', $content, $term->taxonomy );
-			$res = wp_update_term( $row['source_id'], $term->taxonomy, array( 'description' => $new ) );
+			$res = wp_update_term( $row['source_id'], $term->taxonomy, array( 'description' => wp_slash( $new ) ) );
 			return ! is_wp_error( $res );
 		}
 
@@ -1060,7 +1215,7 @@ class MEGOLINU_Scanner {
 				return false;
 			}
 			self::backup_once( $row['source_id'], 'post_excerpt', $content );
-			$res = wp_update_post( array( 'ID' => $row['source_id'], 'post_excerpt' => $new ), true );
+			$res = wp_update_post( array( 'ID' => $row['source_id'], 'post_excerpt' => wp_slash( $new ) ), true );
 			return ! is_wp_error( $res );
 		}
 		// Standard post_content.
@@ -1074,11 +1229,17 @@ class MEGOLINU_Scanner {
 			return false;
 		}
 		self::backup_once( $row['source_id'], 'post_content', $content );
-		$res = wp_update_post( array( 'ID' => $row['source_id'], 'post_content' => $new ), true );
+		$res = wp_update_post( array( 'ID' => $row['source_id'], 'post_content' => wp_slash( $new ) ), true );
 		return ! is_wp_error( $res );
 	}
 
 	protected static function transform( $content, $row, $field ) {
+		// Repairs act on the string that is actually in the content. A link stored
+		// as /product/x/ was checked as https://site/product/x/, and searching the
+		// content for the absolute form would find nothing at all.
+		if ( ! empty( $row['raw_url'] ) ) {
+			$row['url'] = $row['raw_url'];
+		}
 		if ( 'broken' === $row['action'] ) {
 			$settings = MEGOLINU_Settings::get();
 			$is_image = (bool) preg_match( '#\\.(?:png|jpe?g|gif|webp|svg|bmp|avif)(?=["?]|$)#i', $row['url'] );
@@ -1109,7 +1270,25 @@ class MEGOLINU_Scanner {
 		if ( 'redirect' === $row['action'] && ! empty( $row['final_url'] ) ) {
 			// Never rewrite to a non-absolute target.
 			if ( 0 !== strpos( $row['final_url'], 'http' ) ) { return $content; }
-			$to  = esc_url_raw( $row['final_url'] );
+			$to = esc_url_raw( $row['final_url'] );
+			// House style is preserved: a link the author wrote as /path/ is
+			// rewritten as /path/, not turned into an absolute URL. The target was
+			// verified in absolute form first; only the spelling changes here.
+			if ( '/' === substr( $row['url'], 0, 1 ) && 0 !== strpos( $row['url'], '//' ) ) {
+				$fh = strtolower( (string) wp_parse_url( $to, PHP_URL_HOST ) );
+				$hh = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+				if ( $fh && $fh === $hh ) {
+					$pp  = wp_parse_url( $to );
+					$rel = isset( $pp['path'] ) && '' !== $pp['path'] ? $pp['path'] : '/';
+					if ( isset( $pp['query'] ) && '' !== $pp['query'] ) {
+						$rel .= '?' . $pp['query'];
+					}
+					if ( isset( $pp['fragment'] ) && '' !== $pp['fragment'] ) {
+						$rel .= '#' . $pp['fragment'];
+					}
+					$to = $rel;
+				}
+			}
 			$new = self::replace_href( $content, $row['url'], $to );
 			// Sync media src attributes, inline url(...) styles and Gutenberg
 			// block-comment JSON attrs so HTML and block attributes stay valid.
@@ -1332,15 +1511,50 @@ class MEGOLINU_Scanner {
 			$all = array();
 		}
 		$key = $id . ':' . $field;
-		if ( ! isset( $all[ $key ] ) ) {
-			$all[ $key ] = array(
-				'id'       => (int) $id,
-				'field'    => $field,
-				'taxonomy' => $taxonomy,
-				'original' => $original,
-				'time'     => time(),
-			);
-			update_option( MEGOLINU_STATE_OPTION . '_backups', $all, false );
+		if ( isset( $all[ $key ] ) ) {
+			return;
+		}
+		// The original content is stored next to the object it belongs to, so the
+		// index option stays small no matter how many items are fixed.
+		$meta_key = '_megolinu_bk_' . $field;
+		if ( 'term_description' === $field ) {
+			update_term_meta( (int) $id, $meta_key, wp_slash( $original ) );
+		} else {
+			update_post_meta( (int) $id, $meta_key, wp_slash( $original ) );
+		}
+		$all[ $key ] = array(
+			'id'       => (int) $id,
+			'field'    => $field,
+			'taxonomy' => $taxonomy,
+			'time'     => time(),
+			'in_meta'  => 1,
+		);
+		update_option( MEGOLINU_STATE_OPTION . '_backups', $all, false );
+	}
+
+	/**
+	 * Read the stored original for one backup entry.
+	 * Entries created before 5.2.0 keep the payload inline; both are supported.
+	 */
+	protected static function backup_payload( $b ) {
+		if ( array_key_exists( 'original', $b ) ) {
+			return $b['original'];
+		}
+		$meta_key = '_megolinu_bk_' . $b['field'];
+		return ( 'term_description' === $b['field'] )
+			? get_term_meta( (int) $b['id'], $meta_key, true )
+			: get_post_meta( (int) $b['id'], $meta_key, true );
+	}
+
+	/**
+	 * Drop the stored original once it has been restored.
+	 */
+	protected static function backup_clear( $b ) {
+		$meta_key = '_megolinu_bk_' . $b['field'];
+		if ( 'term_description' === $b['field'] ) {
+			delete_term_meta( (int) $b['id'], $meta_key );
+		} else {
+			delete_post_meta( (int) $b['id'], $meta_key );
 		}
 	}
 
@@ -1360,20 +1574,23 @@ class MEGOLINU_Scanner {
 		$key   = $target['source_id'] . ':' . $field;
 		$all   = get_option( MEGOLINU_STATE_OPTION . '_backups', array() );
 		if ( ! is_array( $all ) || ! isset( $all[ $key ] ) ) { return 0; }
-		$b = $all[ $key ];
+		$b        = $all[ $key ];
+		$original = self::backup_payload( $b );
+		if ( '' === $original || null === $original ) { return 0; }
 		$done = false;
 		if ( 'post_content' === $b['field'] ) {
-			$done = ! is_wp_error( wp_update_post( array( 'ID' => $b['id'], 'post_content' => $b['original'] ), true ) );
+			$done = ! is_wp_error( wp_update_post( array( 'ID' => $b['id'], 'post_content' => wp_slash( $original ) ), true ) );
 		} elseif ( 'post_excerpt' === $b['field'] ) {
-			$done = ! is_wp_error( wp_update_post( array( 'ID' => $b['id'], 'post_excerpt' => $b['original'] ), true ) );
+			$done = ! is_wp_error( wp_update_post( array( 'ID' => $b['id'], 'post_excerpt' => wp_slash( $original ) ), true ) );
 		} elseif ( 'elementor_data' === $b['field'] ) {
-			update_post_meta( $b['id'], '_elementor_data', wp_slash( $b['original'] ) );
+			update_post_meta( $b['id'], '_elementor_data', wp_slash( $original ) );
 			self::flush_elementor( $b['id'] );
 			$done = true;
 		} elseif ( 'term_description' === $b['field'] && $b['taxonomy'] ) {
-			$done = ! is_wp_error( wp_update_term( $b['id'], $b['taxonomy'], array( 'description' => $b['original'] ) ) );
+			$done = ! is_wp_error( wp_update_term( $b['id'], $b['taxonomy'], array( 'description' => wp_slash( $original ) ) ) );
 		}
 		if ( ! $done ) { return 0; }
+		self::backup_clear( $b );
 		// Remove just this backup entry.
 		unset( $all[ $key ] );
 		if ( empty( $all ) ) { delete_option( MEGOLINU_STATE_OPTION . '_backups' ); }
@@ -1395,22 +1612,25 @@ class MEGOLINU_Scanner {
 		}
 		$n = 0;
 		foreach ( $all as $b ) {
+			$original = self::backup_payload( $b );
+			if ( '' === $original || null === $original ) {
+				continue;
+			}
+			$ok = false;
 			if ( 'post_content' === $b['field'] ) {
-				if ( ! is_wp_error( wp_update_post( array( 'ID' => $b['id'], 'post_content' => $b['original'] ), true ) ) ) {
-					$n++;
-				}
+				$ok = ! is_wp_error( wp_update_post( array( 'ID' => $b['id'], 'post_content' => wp_slash( $original ) ), true ) );
 			} elseif ( 'post_excerpt' === $b['field'] ) {
-				if ( ! is_wp_error( wp_update_post( array( 'ID' => $b['id'], 'post_excerpt' => $b['original'] ), true ) ) ) {
-					$n++;
-				}
+				$ok = ! is_wp_error( wp_update_post( array( 'ID' => $b['id'], 'post_excerpt' => wp_slash( $original ) ), true ) );
 			} elseif ( 'elementor_data' === $b['field'] ) {
-				update_post_meta( $b['id'], '_elementor_data', wp_slash( $b['original'] ) );
+				update_post_meta( $b['id'], '_elementor_data', wp_slash( $original ) );
 				self::flush_elementor( $b['id'] );
-				$n++;
+				$ok = true;
 			} elseif ( 'term_description' === $b['field'] && $b['taxonomy'] ) {
-				if ( ! is_wp_error( wp_update_term( $b['id'], $b['taxonomy'], array( 'description' => $b['original'] ) ) ) ) {
-					$n++;
-				}
+				$ok = ! is_wp_error( wp_update_term( $b['id'], $b['taxonomy'], array( 'description' => wp_slash( $original ) ) ) );
+			}
+			if ( $ok ) {
+				self::backup_clear( $b );
+				$n++;
 			}
 		}
 		delete_option( MEGOLINU_STATE_OPTION . '_backups' );
@@ -1528,7 +1748,7 @@ class MEGOLINU_Scanner {
 		}
 		// Housekeeping: keep only the 5 newest report files in uploads.
 		$up_hk = wp_upload_dir();
-		$old_hk = glob( trailingslashit( $up_hk['basedir'] ) . 'megop-link-nurse/megop-link-report-*.xlsx' );
+		$old_hk = glob( trailingslashit( $up_hk['basedir'] ) . self::EXPORT_DIR . '/megop-link-report-*.xlsx' );
 		if ( is_array( $old_hk ) && count( $old_hk ) > 4 ) {
 			usort( $old_hk, function ( $a, $b ) { return filemtime( $b ) - filemtime( $a ); } );
 			foreach ( array_slice( $old_hk, 4 ) as $f_hk ) { wp_delete_file( $f_hk ); }
@@ -1563,13 +1783,15 @@ class MEGOLINU_Scanner {
 		}
 
 		$upload = wp_upload_dir();
-		$dir    = trailingslashit( $upload['basedir'] ) . 'megop-link-nurse';
+		$dir    = trailingslashit( $upload['basedir'] ) . self::EXPORT_DIR;
 		wp_mkdir_p( $dir );
 		// Prevent directory listing of generated reports.
 		if ( ! file_exists( $dir . '/index.html' ) ) {
 			file_put_contents( $dir . '/index.html', '' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- creating an empty index file in the uploads folder, same pattern core uses.
 		}
-		$path = trailingslashit( $dir ) . 'megop-link-report-' . gmdate( 'Ymd-His' ) . '.xlsx';
+		// Random suffix: the report carries the site's own link data, and a
+		// timestamp-only name is guessable by anyone who knows the folder.
+		$path = trailingslashit( $dir ) . 'megop-link-report-' . gmdate( 'Ymd-His' ) . '-' . wp_generate_password( 12, false ) . '.xlsx';
 
 		$zip = new ZipArchive();
 		if ( true !== $zip->open( $path, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
